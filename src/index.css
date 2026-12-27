@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blanxart-blue-50: #F0F6FC;
+  --color-blanxart-blue-100: #E1EDFB;
+  --color-blanxart-blue-200: #BCD7F7;
+  --color-blanxart-blue-300: #83B6F0;
+  --color-blanxart-blue-400: #4390E7;
+  --color-blanxart-blue-500: #004A99;
+  --color-blanxart-blue-600: #003A7C;
+  --color-blanxart-blue-700: #002C61;
+  --color-blanxart-blue-800: #001E44;
+  --color-blanxart-blue-900: #00102A;
+
+  --color-blanxart-green-50: #F0FDF4;
+  --color-blanxart-green-100: #DCFCE7;
+  --color-blanxart-green-500: #16A34A;
+  --color-blanxart-green-600: #15803D;
+
+  --color-blanxart-orange-50: #FEF3C7;
+  --color-blanxart-orange-500: #F59E0B;
+  --color-blanxart-orange-600: #D97706;
+
+  --color-blanxart-red-50: #FEF2F2;
+  --color-blanxart-red-500: #DC2626;
+  --color-blanxart-red-600: #B91C1C;
+
+  /* Tipografies del sistema: cap petició a Google Fonts (offline-first real) */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 font-sans antialiased selection:bg-blanxart-blue-100 selection:text-blanxart-blue-900;
+  }
+}
+
+/* Indicador de focus visible global (navegació amb teclat) */
+*:focus-visible {
+  outline: 3px solid #F59E0B !important; /* taronja d'avís */
+  outline-offset: 2px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role='button']:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #F59E0B !important;
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+/* Custom high-contrast modes for accessibility */
+.lectura-facil {
+  font-size: 1.125rem !important; /* larger body text */
+  line-height: 1.75 !important;
+  letter-spacing: 0.05em !important;
+}
+
+.lectura-facil p, .lectura-facil li {
+  margin-bottom: 1.25rem !important;
+  font-weight: 500 !important;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full transition-colors;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400;
+}

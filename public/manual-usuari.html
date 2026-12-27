@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual d'Usuari · SIS-DAS Simulator</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1e293b;background:#f1f5f9;line-height:1.7}
+    .container{max-width:800px;margin:0 auto;padding:2rem 1.5rem 4rem}
+    header{background:linear-gradient(135deg,#004A99,#0066cc);color:#fff;border-radius:12px;padding:2rem;margin-bottom:2rem;text-align:center}
+    header h1{font-size:1.5rem;margin-bottom:.25rem}
+    header p{font-size:.85rem;opacity:.85}
+    .btn-print{display:inline-block;margin-top:1rem;padding:.5rem 1rem;background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:6px;cursor:pointer;font-size:.8rem;font-weight:600;transition:.2s}
+    .btn-print:hover{background:rgba(255,255,255,.35)}
+    section{margin-bottom:2.5rem}
+    h2{font-size:1.15rem;color:#004A99;border-bottom:2px solid #bfdbfe;padding-bottom:.4rem;margin-bottom:1rem}
+    h3{font-size:1rem;color:#1e40af;margin:1rem 0 .5rem}
+    p{margin-bottom:.7rem}
+    ul,ol{margin:.5rem 0 .8rem 1.5rem}
+    li{margin-bottom:.3rem}
+    table{width:100%;border-collapse:collapse;margin:.8rem 0 1.2rem;font-size:.85rem}
+    th,td{border:1px solid #cbd5e1;padding:.4rem .6rem;text-align:left}
+    th{background:#e0f2fe;color:#0369a1;font-weight:700}
+    tr:nth-child(even){background:#f8fafc}
+    strong{color:#0f172a}
+    hr{border:none;border-top:1px solid #e2e8f0;margin:1.5rem 0}
+    .disclaimer{background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:1rem;font-size:.85rem;color:#991b1b}
+    .footer-print{text-align:center;font-size:.75rem;color:#94a3b8;margin-top:3rem;padding-top:1rem;border-top:1px solid #e2e8f0}
+    @media print{body{background:#fff}.container{padding:0}header{break-inside:avoid}.btn-print{display:none}.footer-print{margin-top:1rem}}
+    @media(max-width:600px){header h1{font-size:1.2rem}table{font-size:.75rem}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📖 Manual d'Usuari · SIS-DAS Simulator</h1>
+      <p>Hospital Blanxart — CFGS Documentació i Administració Sanitàries</p>
+      <button class="btn-print" onclick="window.print()">🖨️ Imprimeix / Desa com a PDF</button>
+    </header>
+
+    <section>
+      <p>Aquest manual t'ajudarà a comprendre els fluxos operatius i interactius de l'aplicació <strong>Hospital Blanxart</strong> durant les teves pràctiques o projectes intermodulars del CFGS DAS.</p>
+    </section>
+
+    <section>
+      <h2>🏠 1. L'Escriptori de Treball</h2>
+      <p>L'Escriptori és el teu tauler de comandament. El contingut del banner de benvinguda <strong>canvia segons el teu rol actiu</strong>:</p>
+      <table>
+        <tr><th>Rol</th><th>Títol del Dashboard</th></tr>
+        <tr><td>📋 Administratiu</td><td>Gestió d'Admissions i Arxiu Clínic</td></tr>
+        <tr><td>🩺 Infermeria</td><td>Control d'Evolució Infermera i Cures</td></tr>
+        <tr><td>⚕️ Metge</td><td>Diagnòstic Clínic i Codificació CIM-10-ES</td></tr>
+        <tr><td>📊 DAS</td><td>Documentació Sanitària Integral</td></tr>
+        <tr><td>🏢 Direcció</td><td>Supervisió de KPIs, Facturació i Qualitat CMBD</td></tr>
+      </table>
+      <p>Des del dashboard pots veure els <strong>logs de traçabilitat</strong> (últimes accions), els <strong>indicadors hospitalaris</strong> i la <strong>missió activa</strong>.</p>
+    </section>
+
+    <section>
+      <h2>🎭 2. Sistema de Rol Actiu</h2>
+      <p>A la barra superior (dreta del nom d'usuari), trobaràs el selector de <strong>Rol Actiu</strong>.</p>
+
+      <h3>Implicacions del Rol</h3>
+      <p><strong>A. Visibilitat de mòduls</strong>: La barra lateral només mostra els mòduls accessibles per al teu rol:</p>
+      <table>
+        <tr><th>Rol</th><th>Mòduls visibles</th></tr>
+        <tr><td>Administratiu</td><td>Admissions, HCE, Atenció al Pacient, RGPD</td></tr>
+        <tr><td>Infermeria</td><td>HCE, Atenció al Pacient</td></tr>
+        <tr><td>Metge</td><td>HCE, Codificació, Atenció al Pacient</td></tr>
+        <tr><td>DAS</td><td><strong>Tots</strong> (accés complet)</td></tr>
+        <tr><td>Direcció</td><td>CMBD, Facturació, Atenció al Pacient, RGPD</td></tr>
+      </table>
+      <p>Si canvies a un rol que no té accés al mòdul on ets, <strong>el sistema et redirigeix automàticament al Dashboard</strong>.</p>
+
+      <p><strong>B. Autorització de documents</strong>: A l'editor de notes de l'HCE, cada plantilla de document requereix un rol específic:</p>
+      <table>
+        <tr><th>Document</th><th>Rols autoritzats</th></tr>
+        <tr><td>Full d'Ingrés</td><td>Administratiu, Metge, DAS</td></tr>
+        <tr><td>Evolució Infermera</td><td><strong>Només</strong> Infermeria</td></tr>
+        <tr><td>Informe d'Alta</td><td><strong>Només</strong> Metge</td></tr>
+        <tr><td>Consentiment Informat</td><td>Metge, Infermeria</td></tr>
+        <tr><td>Epícrisi Mèdica</td><td><strong>Només</strong> Metge</td></tr>
+      </table>
+      <p>Si intentes signar amb un rol no autoritzat, <strong>el document es bloqueja</strong> i es genera un registre d'auditoria d'intent fallit.</p>
+
+      <p><strong>C. Missions per rol</strong>: Certes missions només es completen si tens el rol adequat actiu:</p>
+      <table>
+        <tr><th>Línia</th><th>Exemples</th><th>Rol requerit</th></tr>
+        <tr><td>A — Codificació</td><td>B4, S1, S4, G3</td><td>DAS</td></tr>
+        <tr><td>B — Arxiu HCE</td><td>B6, B7, S2, S9</td><td>Administratiu o DAS</td></tr>
+        <tr><td>C — CMBD</td><td>S7, S8, G2, G6</td><td>DAS o Direcció</td></tr>
+        <tr><td>Urgències</td><td>G1</td><td>Metge o DAS</td></tr>
+      </table>
+      <p>Pots veure el teu rol actual i la seva descripció a la <strong>barra lateral</strong>.</p>
+    </section>
+
+    <section>
+      <h2>👥 3. Gestió d'Admissions (MP1515)</h2>
+      <ul>
+        <li><strong>Directori</strong>: Cerca qualsevol dels 500 pacients pre-carregats o afegeix-ne un de nou.</li>
+        <li><strong>Fitxa demogràfica</strong>: Visualitza dades de contacte, mútua, adreça i al·lèrgies.</li>
+        <li><strong>Polsera Identificativa</strong>: Genera la polsera oficial (codi de barres simulat) i imprimeix-la des del navegador (PDF).</li>
+        <li><strong>Mapa de Llits</strong>: Mapa interactiu de 4 plantes x 20 llits. ⚠️ <strong>Només Metge o DAS</strong> poden signar altes.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>📋 4. Història Clínica Electrònica (MP1518)</h2>
+      <ul>
+        <li><strong>Timeline d'Evolució</strong>: Mostra cronològicament tots els documents del pacient.</li>
+        <li><strong>Editor de Notes</strong>: Editor amb 5 plantilles integrades. Recorda tenir el <strong>Rol compatible</strong> actiu!</li>
+        <li><strong>Digitalització OCR</strong>: Puja fitxers de paper simulats, executa l'escàner OCR, i indexa'ls a l'expedient.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>🔢 5. Codificació Clínica (MP1517/19/20)</h2>
+      <p>El mòdul de codificació té <strong>6 sub-pestanyes</strong>:</p>
+
+      <h3>5.1 Extractor de Diagnòstics</h3>
+      <p>Resol <strong>3 casos clínics d'alta complexitat</strong> (i 2 d'equivalents de seqüenciació). Extreu el Diagnòstic Principal (DP), Secundaris (DS) i Procediment Principal (PP).</p>
+
+      <h3>5.2 Cercador CIM-10-ES</h3>
+      <p>Cerca per paraula clau o codi en <strong>català o anglès</strong>. Mostra: codi alfanumèric i terme bilingüe, arbre jeràrquic (Capítol, Bloc, Codi) i advertències de seqüenciació CatSalut.</p>
+
+      <h3>5.3 Validador de Seqüències</h3>
+      <p>Exercicis que posen a prova la teva capacitat de detectar errors de seqüenciació amb <strong>impacte econòmic real</strong> en el GRD.</p>
+
+      <h3>5.4 GRD Grouper</h3>
+      <p>Selecciona un diagnòstic principal i obtín el GRD assignat amb: <strong>Pes del GRD</strong>, <strong>Estada mitjana</strong>, <strong>Cost estimat</strong> i <strong>MDC</strong>.</p>
+
+      <h3>5.5 Trap Cases (Casos Trampa)</h3>
+      <p><strong>15 casos clínics</strong> amb paranys de codificació CIM-10-ES. Dificultats: 5 Bronze → 5 Plata → 5 Or. Cada encert suma XP al teu portfolio.</p>
+
+      <h3>5.6 Export CatSalut</h3>
+      <p>Genera i valida el fitxer CMBD amb <strong>44 regles de qualitat oficials</strong>: FMT, COH, DP, NEO, COM. Puntuació de qualitat 0-100.</p>
+    </section>
+
+    <section>
+      <h2>📊 6. CMBD i BI (MP1522)</h2>
+      <ul>
+        <li><strong>Registre CMBD</strong>: Camps complets segons normativa CMBD-HA 2026.</li>
+        <li><strong>Motor de Validació</strong>: 44 regles que detecten errors de gènere, edat, codis impossibles.</li>
+        <li><strong>Dashboards BI</strong>: Gràfics de rendibilitat GRD, piràmides d'edat, ocupació.</li>
+        <li><strong>🌿 Sostenibilitat (MP1708)</strong>: Pestanya verda al Dashboard BI que mesura l'impacte ambiental de les teves digitalitzacions.</li>
+        <li><strong>10 casos CMBD</strong>: 5 correctes + 5 amb errors intencionats.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>💰 7. Facturació Sanitària (MP1523)</h2>
+      <p>Mòdul de gestió econòmica amb <strong>5 sub-pestanyes</strong>:</p>
+      <ul>
+        <li><strong>Calculadora CatSalut</strong>: 25 GRD amb tarifes base (750 € – 7.861 €).</li>
+        <li><strong>Mutualitats</strong>: MUFACE, ISFAS, MUGEJU.</li>
+        <li><strong>Assegurances Privades</strong>: 5 companyies amb co-pagament.</li>
+        <li><strong>Llista d'Espera</strong>: Garanties d'Espera Màxima del CatSalut.</li>
+        <li><strong>Derivacions</strong>: PROA, CSMA, SEM.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>💬 8. Atenció al Pacient (MP1521)</h2>
+      <ul>
+        <li><strong>Gestió de Queixes</strong>: Respon formalment a reclamacions.</li>
+        <li><strong>Enquestes PLIR</strong>: Simulador de sentiment de satisfacció.</li>
+        <li><strong>Lectura Fàcil</strong>: Tradueix documents a llenguatge accessible (Flesch-Kincaid > 75%).</li>
+        <li><strong>Accessibility Checker</strong>: Verifica criteris d'accessibilitat.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>🔒 9. RGPD, Seguretat i Auditoria</h2>
+      <ul>
+        <li><strong>Anonimitzador</strong>: Ofusca NHC, nom, DNI, telèfons i dates.</li>
+        <li><strong>Logs d'Auditoria</strong>: Monitoratge de TOTES les accions (READ, CREATE, UPDATE, DELETE, EXPORT).</li>
+        <li><strong>Convenis NDA</strong>: Signatura electrònica de convenis de seguretat RGPD.</li>
+        <li><strong>Panic Button</strong>: Botó que esborra totes les dades del navegador.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>🎓 10. Acadèmia i Gamificació</h2>
+      <ul>
+        <li><strong>30 missions</strong>: 10 Bronze → 10 Plata → 10 Or.</li>
+        <li><strong>20 assoliments</strong>: Insígnies desbloquejables.</li>
+        <li><strong>Portfolio Digital</strong>: Genera una vista imprimible (PDF des del navegador) i un export JSON anonimitzat per defecte.</li>
+        <li><strong>Exportació JSON Docent</strong>: Exporta el teu progrés per al Teacher Dashboard.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>👨‍🏫 11. Teacher Dashboard (Mode Docent)</h2>
+      <p>Panell de control exclusiu per al professorat.</p>
+      <p><strong>Accés</strong>: Afegeix <code>?teacher=true</code> a la URL (ex: <code>https://sis-das-simulator.pages.dev/?teacher=true</code>).</p>
+      <p><strong>Visualitzacions</strong>: Mapa de calor amb mitjanes de classe + Termòmetre d'aula amb alertes i accions docents suggerides.</p>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>📄 Llicència i Crèdits</h2>
+      <table>
+        <tr><th>Component</th><th>Llicència</th></tr>
+        <tr><td>Codi de l'Aplicació</td><td>GNU GPL v3.0</td></tr>
+        <tr><td>Documentació i Continguts</td><td>CC BY-NC-SA 4.0</td></tr>
+        <tr><td>Autor</td><td>Josep Montañà Piqué</td></tr>
+      </table>
+      <p class="disclaimer">⚠️ <strong>Avís IA</strong>: Programari desenvolupat en col·laboració home-màquina. La IA ha col·laborat en el codi, generació de dades sintètiques i estructura tècnica. L'autor humà ha validat acadèmicament tots els continguts.</p>
+    </section>
+
+    <div class="footer-print">
+      SIS-DAS Simulator · Hospital Blanxart — Document generat automàticament
+    </div>
+  </div>
+</body>
+</html>

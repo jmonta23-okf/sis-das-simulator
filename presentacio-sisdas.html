@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador DAS · Hospital Blanxart</title>
+<style>
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #0d2137;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+.presentation {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+.slide {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: none;
+  padding: 60px 80px;
+  overflow-y: auto;
+  background: #faf8f5;
+  transition: opacity 0.3s;
+}
+
+.slide.active { display: flex; flex-direction: column; }
+
+/* Grid background */
+.slide::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-image: 
+    linear-gradient(rgba(20, 60, 100, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 60, 100, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+/* Section break slides */
+.slide.section-break {
+  background: linear-gradient(135deg, #0a1628, #142a4a, #0d2137);
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.slide.section-break::before { display: none; }
+
+/* Navigation */
+.nav {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  z-index: 100;
+  background: rgba(13, 33, 55, 0.85);
+  padding: 8px 18px;
+  border-radius: 30px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.nav button {
+  background: none;
+  border: none;
+  color: #aabbcc;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  transition: all 0.2s;
+}
+.nav button:hover { color: #fff; background: rgba(255,255,255,0.1); }
+.nav .counter {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: #8899aa;
+  min-width: 60px;
+  text-align: center;
+}
+
+/* ======= Portada ======= */
+.portada { justify-content: center; }
+.portada-content { position: relative; z-index: 1; }
+.shield {
+  width: 56px; height: 56px;
+  border: 2.5px solid #1a3a5c;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.shield svg { width: 30px; height: 30px; }
+.shield-svg { fill: none; stroke: #1a3a5c; stroke-width: 2.5; }
+.portada-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px; font-weight: 300;
+  letter-spacing: 4px; text-transform: uppercase;
+  color: #6b7a8a; margin-bottom: 10px;
+}
+.portada-title {
+  font-size: 56px; font-weight: 800;
+  letter-spacing: -2px; color: #0d2137;
+  line-height: 1; margin-bottom: 6px;
+}
+.portada-sub {
+  font-size: 36px; font-weight: 200;
+  letter-spacing: -0.5px; color: #4a5a6a;
+  line-height: 1.1; margin-bottom: 30px;
+}
+.portada-line { width: 80px; height: 3px; background: #1a6bb0; }
+.portada-meta {
+  margin-top: 40px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px; color: #8a9aa8;
+  line-height: 1.8;
+}
+
+/* ======= Index ======= */
+.index-title {
+  font-size: 32px; font-weight: 800;
+  color: #0d2137; margin-bottom: 30px;
+  letter-spacing: -1px;
+}
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  flex: 1;
+}
+.index-card {
+  background: rgba(255,255,255,0.6);
+  border: 1px solid rgba(13,33,55,0.08);
+  border-radius: 10px;
+  padding: 24px 22px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.index-card:hover { border-color: #1a6bb0; background: rgba(26,107,176,0.04); }
+.index-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px; font-weight: 500;
+  color: #1a6bb0; margin-bottom: 6px;
+}
+.index-card-title {
+  font-size: 16px; font-weight: 600;
+  color: #0d2137; margin-bottom: 4px;
+}
+.index-card-desc {
+  font-size: 13px; font-weight: 300;
+  color: #5a6a7a; line-height: 1.4;
+}
+
+/* ======= Content slides ======= */
+.slide-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+  position: relative;
+  z-index: 1;
+}
+.slide-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px; font-weight: 300;
+  color: #8a9aa8; letter-spacing: 2px;
+}
+.slide-title {
+  font-size: 28px; font-weight: 800;
+  color: #0d2137; letter-spacing: -0.5px;
+  position: relative; z-index: 1;
+}
+.slide-title-line {
+  width: 40px; height: 2.5px;
+  background: #1a6bb0; margin-top: 8px;
+}
+.slide-body {
+  flex: 1;
+  position: relative; z-index: 1;
+}
+
+/* Grid layouts */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.card {
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(13,33,55,0.07);
+  border-radius: 8px;
+  padding: 22px 20px;
+}
+.card-icon { font-size: 22px; margin-bottom: 10px; }
+.card-title {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: #0d2137; margin-bottom: 6px;
+}
+.card-desc {
+  font-size: 12px; font-weight: 300;
+  color: #5a6a7a; line-height: 1.5;
+}
+.card-tag {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 8px; font-weight: 500;
+  letter-spacing: 1px; text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: rgba(26,107,176,0.08);
+  color: #1a6bb0;
+  margin-top: 6px;
+}
+
+/* Highlight box */
+.highlight {
+  background: linear-gradient(135deg, rgba(26,107,176,0.06), rgba(26,176,140,0.06));
+  border: 1px solid rgba(26,107,176,0.12);
+  border-radius: 10px;
+  padding: 24px 22px;
+  margin-top: 16px;
+}
+.highlight-title {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: #1a6bb0; margin-bottom: 10px;
+}
+.highlight p {
+  font-size: 13px; font-weight: 300;
+  color: #3a4a5a; line-height: 1.6;
+}
+
+/* Metric */
+.metric-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.metric {
+  text-align: center;
+  padding: 16px 10px;
+  background: rgba(255,255,255,0.8);
+  border: 1px solid rgba(13,33,55,0.06);
+  border-radius: 8px;
+}
+.metric-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 28px; font-weight: 500;
+  color: #0d2137;
+}
+.metric-label {
+  font-size: 9px; font-weight: 300;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: #6b7a8a; margin-top: 2px;
+}
+
+/* Code display */
+.code-display {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: rgba(13,33,55,0.04);
+  border: 1px solid rgba(13,33,55,0.08);
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin-top: 8px;
+}
+.code-display .primary {
+  font-size: 24px; font-weight: 700;
+  color: #0d2137; letter-spacing: 1px;
+}
+.code-display .desc {
+  font-size: 12px; font-weight: 300;
+  color: #5a6a7a; line-height: 1.4;
+  margin-top: 4px;
+}
+.code-display .meta {
+  font-size: 9px; font-weight: 300;
+  color: #8a9aa8; letter-spacing: 1px;
+  margin-top: 6px;
+}
+.code-tag {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 8px; font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 3px;
+  margin-right: 4px;
+}
+.tag-dp { background: rgba(26,176,80,0.1); color: #1a8a40; }
+.tag-pp { background: rgba(140,80,200,0.1); color: #7a40b0; }
+
+/* License section */
+.license-box {
+  background: #f0eee8;
+  border: 1px solid rgba(13,33,55,0.1);
+  border-radius: 8px;
+  padding: 20px;
+}
+.license-box .title {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: #0d2137; margin-bottom: 8px;
+}
+.license-item {
+  display: flex;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(13,33,55,0.04);
+}
+.license-item:last-child { border-bottom: none; }
+.license-name {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px; font-weight: 500;
+  min-width: 120px;
+}
+.license-desc {
+  font-size: 11px; font-weight: 300;
+  color: #4a5a6a;
+}
+.license-gpl { color: #1a6bb0; }
+.license-cc { color: #b0601a; }
+
+/* Section break content */
+.section-icon { font-size: 48px; margin-bottom: 20px; }
+.section-title {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 36px; font-weight: 200;
+  color: #e8eef4; letter-spacing: -1px;
+  margin-bottom: 8px;
+}
+.section-sub {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px; font-weight: 300;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: #6a8aaa;
+}
+
+/* Closing slide */
+.closing {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.closing-content { position: relative; z-index: 1; }
+.closing-title {
+  font-size: 42px; font-weight: 800;
+  color: #0d2137; letter-spacing: -1.5px;
+  margin-bottom: 10px;
+}
+.closing-sub {
+  font-size: 20px; font-weight: 200;
+  color: #4a5a6a; margin-bottom: 30px;
+}
+.closing-line {
+  width: 60px; height: 3px;
+  background: #1a6bb0; margin: 0 auto 30px;
+}
+.closing-links {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px; color: #8a9aa8;
+  line-height: 2;
+}
+</style>
+</head>
+<body>
+<div class="presentation" id="presentation">
+
+  <!-- SLIDE 1: Portada -->
+  <div class="slide portada active">
+    <div class="portada-content">
+      <div class="shield">
+        <svg viewBox="0 0 100 100" class="shield-svg">
+          <path d="M50 10 L85 25 L85 60 C85 80 50 95 50 95 C50 95 15 80 15 60 L15 25 Z" stroke-width="5"/>
+          <path d="M50 25 L50 75 M25 50 L75 50" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="portada-tag">Sistema d'Informació Sanitari</div>
+      <div class="portada-title">Simulador DAS</div>
+      <div class="portada-sub">Hospital Comarcal Blanxart</div>
+      <div class="portada-line"></div>
+      <div class="portada-meta">
+        CFGS Documentació i Administració Sanitàries<br>
+        MP1517 · MP1519 · MP1520 · MP1524<br>
+        Digital Sanitas · V1.1 · 2026
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: Index -->
+  <div class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="slide-num">ÍNDEX</div>
+        <div class="slide-title">Què veurem</div>
+        <div class="slide-title-line"></div>
+      </div>
+    </div>
+    <div class="slide-body">
+      <div class="index-grid">
+        <div class="index-card" onclick="goSlide(2)">
+          <div class="index-num">01</div>
+          <div class="index-card-title">Què és el SIS-DAS?</div>
+          <div class="index-card-desc">Arquitectura, propòsit i abast del simulador</div>
+        </div>
+        <div class="index-card" onclick="goSlide(4)">
+          <div class="index-num">02</div>
+          <div class="index-card-title">Mòduls del sistema</div>
+          <div class="index-card-desc">Admissions, HCE, Codificació, CMBD, RGPD</div>
+        </div>
+        <div class="index-card" onclick="goSlide(5)">
+          <div class="index-num">03</div>
+          <div class="index-card-title">Codificació CIM-10-ES</div>
+          <div class="index-card-desc">Diagnòstics, procediments SCP i casos clínics</div>
+        </div>
+        <div class="index-card" onclick="goSlide(8)">
+          <div class="index-num">04</div>
+          <div class="index-card-title">Gamificació</div>
+          <div class="index-card-desc">30 missions, 20 assoliments i aprenentatge actiu</div>
+        </div>
+        <div class="index-card" onclick="goSlide(9)">
+          <div class="index-num">05</div>
+          <div class="index-card-title">Tecnologia</div>
+          <div class="index-card-desc">React, TypeScript, IndexedDB, CIM-10-SCP</div>
+        </div>
+        <div class="index-card" onclick="goSlide(11)">
+          <div class="index-num">06</div>
+          <div class="index-card-title">Llicència i crèdits</div>
+          <div class="index-card-desc">GPL-3.0 + CC BY-NC-SA · Josep Montañà Piqué</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: Section break - Que es? -->
+  <div class="slide section-break">
+    <div class="section-icon">🏥</div>
+    <div class="section-title">Què és el SIS-DAS?</div>
+    <div class="section-sub">Simulador d'Informació Sanitària</div>
+  </div>
+
+  <!-- SLIDE 4: Que es? -->
+  <div class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="slide-num">01</div>
+        <div class="slide-title">Un hospital virtual per aprendre</div>
+        <div class="slide-title-line"></div>
+      </div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2" style="margin-bottom:16px">
+        <div class="card">
+          <div class="card-icon">🎯</div>
+          <div class="card-title">Propòsit</div>
+          <div class="card-desc">Simular el circuit complet del pacient en un hospital: des de l'admissió fins a l'alta, passant per la codificació CIM-10-ES, la gestió de la HCE i l'enviament del CMBD.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🧑‍🎓</div>
+          <div class="card-title">Per a qui</div>
+          <div class="card-desc">Alumnat del CFGS Documentació i Administració Sanitàries. Entorn segur per practicar sense risc legal ni errors reals.</div>
+        </div>
+      </div>
+      <div class="metric-row">
+        <div class="metric"><div class="metric-num">500</div><div class="metric-label">Pacients</div></div>
+        <div class="metric"><div class="metric-num">1.200</div><div class="metric-label">Episodis</div></div>
+        <div class="metric"><div class="metric-num">3.500</div><div class="metric-label">Documents HCE</div></div>
+        <div class="metric"><div class="metric-num">800</div><div class="metric-label">Registres CMBD</div></div>
+        <div class="metric"><div class="metric-num">18</div><div class="metric-label">Codis CIM-10</div></div>
+      </div>
+      <div class="highlight">
+        <div class="highlight-title">Dades 100% fictícies</div>
+        <p>Totes les dades clíniques són sintètiques i generades aleatòriament. Resideixen exclusivament a IndexedDB del navegador de l'alumne. Cap dada surt del seu equip.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: Section break - Moduls -->
+  <div class="slide section-break">
+    <div class="section-icon">🧩</div>
+    <div class="section-title">Mòduls del sistema</div>
+    <div class="section-sub">7 mòduls interconnectats</div>
+  </div>
+
+  <!-- SLIDE 6: Moduls -->
+  <div class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="slide-num">02</div>
+        <div class="slide-title">Arquitectura del simulador</div>
+        <div class="slide-title-line"></div>
+      </div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-icon">🏥</div>
+          <div class="card-title">Admissions</div>
+          <div class="card-desc">Registre de pacients, gestió de llits, citacions i urgències</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📋</div>
+          <div class="card-title">HCE</div>
+          <div class="card-desc">Història clínica, documents d'ingrés, evolució i alta</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔢</div>
+          <div class="card-title">Codificació</div>
+          <div class="card-desc">Extracció de codis CIM-10-ES, cercador, seqüenciació</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📊</div>
+          <div class="card-title">CMBD</div>
+          <div class="card-desc">Conjunt Mínim Bàsic de Dades, GRD i explotació</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔒</div>
+          <div class="card-title">RGPD</div>
+          <div class="card-desc">Anonimització, logs d'auditoria, gestió de bretxes</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">💬</div>
+          <div class="card-title">Atenció al pacient</div>
+          <div class="card-desc">Reclamacions, queixes, lectura fàcil i drets</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🏆</div>
+          <div class="card-title">Acadèmia</div>
+          <div class="card-desc">30 missions gamificades, assoliments, portfolio imprimible</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📖</div>
+          <div class="card-title">Glossari</div>
+          <div class="card-desc">Diccionari DAS bilingüe CA/EN amb cerca</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: Section break - Codificacio -->
+  <div class="slide section-break">
+    <div class="section-icon">🔢</div>
+    <div class="section-title">Codificació CIM-10-ES</div>
+    <div class="section-sub">El cor del simulador</div>
+  </div>
+
+  <!-- SLIDE 8: Codificacio -->
+  <div class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="slide-num">03</div>
+        <div class="slide-title">CIM-10-ES: diagnòstics i procediments</div>
+        <div class="slide-title-line"></div>
+      </div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2" style="margin-bottom:16px">
+        <div class="card">
+          <div class="card-icon">🩺</div>
+          <div class="card-title">Diagnòstics CIM</div>
+          <div class="card-desc">Cercador de 18 codis amb jerarquia completa, validació DP/DS, i 3 casos clínics d'entrenament amb informes d'alta reals.</div>
+          <div class="card-tag">18 codis</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔧</div>
+          <div class="card-title">Procediments SCP</div>
+          <div class="card-desc">CIM-10-SCP amb pestanya pròpia al cercador. Codis de la taula 0SR amb trampes pedagògiques per aprendre a discriminar.</div>
+          <div class="card-tag">4 codis + trampes</div>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-bottom:16px">
+        <div class="code-display">
+          <span class="code-tag tag-dp">DP</span>
+          <div class="primary">S72.002A</div>
+          <div class="desc">Fractura de part no especificada del coll de fèmur esquerre, contacte inicial per fractura tancada</div>
+          <div class="meta">CIM-10-ES · Traumatologia · Vàlid DP</div>
+        </div>
+        <div class="code-display">
+          <span class="code-tag tag-pp">PP</span>
+          <div class="primary">0SRB0J9</div>
+          <div class="desc">Substitució de l'articulació de la cadera esquerra, obert, substitut sintètic, cementada</div>
+          <div class="meta">CIM-10-SCP · Ortopèdia · Cementada</div>
+        </div>
+      </div>
+      <div class="highlight">
+        <div class="highlight-title">3 casos clínics validats</div>
+        <p>Cas 1 (Fractura): DP S72.002A + PP 0SRB0J9. Cas 2 (Pneumònia): DP J15.9. Cas 3 (Ictus): DP I63.9. Tots validats contra eCIEMaps 2026.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 9: Section break - Gamificacio -->
+  <div class="slide section-break">
+    <div class="section-icon">🏆</div>
+    <div class="section-title">Gamificació</div>
+    <div class="section-sub">Aprendre jugant</div>
+  </div>
+
+  <!-- SLIDE 10: Gamificacio -->
+  <div class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="slide-num">04</div>
+        <div class="slide-title">Missions i aprenentatge actiu</div>
+        <div class="slide-title-line"></div>
+      </div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-3" style="margin-bottom:16px">
+        <div class="card" style="border-left: 3px solid #b8860b">
+          <div class="card-title">Bronze (10)</div>
+          <div class="card-desc">Primers passos: codificar pneumònia, fer un ingrés, assignar un llit. Missions bàsiques per familiaritzar-se amb el sistema.</div>
+          <div class="card-tag">50-75 punts</div>
+        </div>
+        <div class="card" style="border-left: 3px solid #8a9aa8">
+          <div class="card-title">Plata (10)</div>
+          <div class="card-desc">Pacient complex, errors de seqüenciació, explotació CMBD. Requereixen domini de les eines.</div>
+          <div class="card-tag">120-160 punts</div>
+        </div>
+        <div class="card" style="border-left: 3px solid #daa520">
+          <div class="card-title">Or (10)</div>
+          <div class="card-desc">Projectes integrals: auditoria CMBD, crisi RGPD, bilingüisme professional. El repte final DAS.</div>
+          <div class="card-tag">300-500 punts</div>
+        </div>
+      </div>
+      <div class="metric-row" style="grid-template-columns:repeat(3,1fr)">
+        <div class="metric"><div class="metric-num">30</div><div class="metric-label">Missions</div></div>
+        <div class="metric"><div class="metric-num">20</div><div class="metric-label">Assoliments</div></div>
+        <div class="metric"><div class="metric-num">5.560</div><div class="metric-label">Punts totals</div></div>
+      </div>
+      <div class="highlight">
+        <div class="highlight-title">Sense botó "Completar"</div>
+        <p>Les missions s'autocompleten quan l'alumne fa accions reals: validar un codi al cercador, ingressar un pacient, auditar un CMBD. No es pot fer trampa.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 11: Section break - Tecnologia -->
+  <div class="slide section-break">
+    <div class="section-icon">⚙️</div>
+    <div class="section-title">Tecnologia</div>
+    <div class="section-sub">Com està construït</div>
+  </div>
+
+  <!-- SLIDE 12: Tecnologia -->
+  <div class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="slide-num">05</div>
+        <div class="slide-title">Stack tecnològic</div>
+        <div class="slide-title-line"></div>
+      </div>
+    </div>
+    <div class="slide-body">
+      <div class="grid-3" style="margin-bottom:16px">
+        <div class="card">
+          <div class="card-icon">⚛️</div>
+          <div class="card-title">React 19</div>
+          <div class="card-desc">Components funcionals amb hooks, zustand per a l'estat global, hooks live query de Dexie per a reactivitat amb IndexedDB.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📦</div>
+          <div class="card-title">IndexedDB (Dexie.js)</div>
+          <div class="card-desc">Base de dades al navegador. 500 pacients, 1.200 episodis, 3.500 documents. Persistència local. Cap servidor.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎨</div>
+          <div class="card-title">Vite + Tailwind</div>
+          <div class="card-desc">Build ultra-ràpid amb Vite 8. Estil amb Tailwind CSS v4. Estètica "Digital Sanitas": blaus quirúrgics i retícula clínica.</div>
+        </div>
+      </div>
+      <div class="highlight">
+        <div class="highlight-title">Sense backend</div>
+        <p>100% client-side. L'alumne obra l'HTML, es carrega el seed, i tot funciona offline al seu navegador. Ideal per a entorns educatius sense infraestructura TIC.</p>
+      </div>
+      <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap">
+        <span style="background:rgba(13,33,55,0.05); padding:6px 14px; border-radius:20px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:10px; color:#4a5a6a">TypeScript</span>
+        <span style="background:rgba(13,33,55,0.05); padding:6px 14px; border-radius:20px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:10px; color:#4a5a6a">canvas-confetti</span>
+        <span style="background:rgba(13,33,55,0.05); padding:6px 14px; border-radius:20px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:10px; color:#4a5a6a">framer-motion</span>
+        <span style="background:rgba(13,33,55,0.05); padding:6px 14px; border-radius:20px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:10px; color:#4a5a6a">lucide-react</span>
+        <span style="background:rgba(13,33,55,0.05); padding:6px 14px; border-radius:20px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:10px; color:#4a5a6a">recharts</span>
+        <span style="background:rgba(13,33,55,0.05); padding:6px 14px; border-radius:20px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:10px; color:#4a5a6a">GPL-3.0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 13: Section break - Llicencia -->
+  <div class="slide section-break">
+    <div class="section-icon">📜</div>
+    <div class="section-title">Llicència i autoria</div>
+    <div class="section-sub">Codi lliure, continguts protegits</div>
+  </div>
+
+  <!-- SLIDE 14: Llicencia -->
+  <div class="slide">
+    <div class="slide-header">
+      <div>
+        <div class="slide-num">06</div>
+        <div class="slide-title">Llicència dual</div>
+        <div class="slide-title-line"></div>
+      </div>
+    </div>
+    <div class="slide-body">
+      <div class="license-box" style="margin-bottom:16px">
+        <div class="title">Dues llicències, un projecte</div>
+        <div class="license-item">
+          <div class="license-name license-gpl">GNU GPL v3.0</div>
+          <div class="license-desc"><strong>El codi (el motor)</strong> — React, Vite, components, lògica d'estat, cercador CIM-10-SCP. Programari lliure. Permet modificació i distribució mantenint el codi obert.</div>
+        </div>
+        <div class="license-item">
+          <div class="license-name license-cc">CC BY-NC-SA 4.0</div>
+          <div class="license-desc"><strong>Els continguts (l'ànima)</strong> — 500 pacients simulats, 3 casos clínics, 30 missions, glossari DAS, dades de seed, jerarquies de codificació. Protegits contra ús comercial sense permís.</div>
+        </div>
+      </div>
+      <div class="highlight">
+        <div class="highlight-title">Autor</div>
+        <p style="font-size:16px; font-weight:600; color:#0d2137">Josep Montañà Piqué</p>
+        <p style="font-size:12px; color:#5a6a7a; margin-top:4px">Institut Investigador Blanxart · CFGS Documentació i Administració Sanitàries</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 15: Cloenda -->
+  <div class="slide closing">
+    <div class="closing-content">
+      <div class="shield" style="margin:0 auto 20px">
+        <svg viewBox="0 0 100 100" class="shield-svg">
+          <path d="M50 10 L85 25 L85 60 C85 80 50 95 50 95 C50 95 15 80 15 60 L15 25 Z" stroke-width="5"/>
+          <path d="M50 25 L50 75 M25 50 L75 50" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="closing-title">Gràcies</div>
+      <div class="closing-sub">Un projecte de col·laboració home-màquina</div>
+      <div class="closing-line"></div>
+      <div class="closing-links">
+        GPL-3.0 / CC BY-NC-SA<br>
+        © 2026 Josep Montañà Piqué<br>
+        Disseny: Digital Sanitas
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Navigation -->
+<div class="nav">
+  <button onclick="prevSlide()">◀</button>
+  <span class="counter" id="counter">1 / 15</span>
+  <button onclick="nextSlide()">▶</button>
+</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll('.slide');
+const total = slides.length;
+updateCounter();
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextSlide();
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prevSlide();
+});
+
+function goSlide(n) {
+  slides[current].classList.remove('active');
+  current = Math.max(0, Math.min(n, total - 1));
+  slides[current].classList.add('active');
+  updateCounter();
+}
+
+function nextSlide() {
+  if (current < total - 1) {
+    slides[current].classList.remove('active');
+    current++;
+    slides[current].classList.add('active');
+    updateCounter();
+  }
+}
+
+function prevSlide() {
+  if (current > 0) {
+    slides[current].classList.remove('active');
+    current--;
+    slides[current].classList.add('active');
+    updateCounter();
+  }
+}
+
+function updateCounter() {
+  document.getElementById('counter').textContent = `${current + 1} / ${total}`;
+}
+</script>
+</body>
+</html>
