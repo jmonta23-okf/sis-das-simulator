@@ -1,4 +1,4 @@
-# SESSION LOG — SIS-DAS Simulator (v1.2 → v1.3)
+# SESSION LOG — SIS-DAS Simulator (v1.2.0 · desembre 2026)
 
 Registre compacte de les sessions de treball dels Sprints 0–3. Node Linux 26.12.1; sense `git` al directori fins a la publicació a `jmonta23-okf/sis-das-simulator`.
 

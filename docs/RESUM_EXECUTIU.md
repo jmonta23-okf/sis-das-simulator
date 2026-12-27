@@ -2,7 +2,7 @@
 ### Estat d'Implementació de les Funcionalitats i Full de Ruta
 **Autor:** Josep Montañà Piqué  
 **Llicència:** GPL-3.0 (Programari) / CC BY-NC-SA 4.0 (Documentació)  
-**Versió:** 1.2 (juny 2026)
+**Versió:** 1.2.0 (desembre 2026)
 
 ---
 
@@ -12,7 +12,7 @@ El **SIS-DAS Simulator** és un entorn web educatiu d'alta fidelitat per a l'apr
 
 ---
 
-## ✅ 2. Funcionalitats Implementades (v1.2 — Juny 2026)
+## ✅ 2. Funcionalitats Implementades (v1.2.0 — desembre 2026)
 
 L'aplicació compila amb **0 errors** i compta amb les següents àrees completes:
 

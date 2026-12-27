@@ -281,7 +281,7 @@ export const App: React.FC = () => {
               </div>
               <div>
                 <h2 className="font-extrabold text-white text-sm leading-tight">H. Blanxart</h2>
-                <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">Simulator DAS <span className="text-blanxart-blue-400 text-[9px] ml-1">V1.2</span></span>
+                <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">Simulator DAS <span className="text-blanxart-blue-400 text-[9px] ml-1">V1.2.0</span></span>
               </div>
             </div>
 

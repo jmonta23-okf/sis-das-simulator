@@ -221,3 +221,52 @@ describe('Documentació honesta (Sprint 3)', () => {
     expect(ci).toContain('contents: read');
   });
 });
+
+describe('Versió unificada dels documents', () => {
+  const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf-8')) as { version: string };
+  const DOCS_AMB_CAPÇALERA = [
+    'docs/README.md',
+    'docs/TAD.md',
+    'docs/RESUM_EXECUTIU.md',
+    'docs/FAQS.md',
+    'docs/WHITE_PAPER.md',
+  ];
+
+  it('package.json i package-lock.json coincideixen en la versió 1.2.0', () => {
+    const lock = JSON.parse(readFileSync(join(ROOT, 'package-lock.json'), 'utf-8')) as {
+      version: string;
+      packages: Record<string, { version?: string }>;
+    };
+    expect(pkg.version).toBe('1.2.0');
+    expect(lock.version).toBe('1.2.0');
+    expect(lock.packages['']?.version).toBe('1.2.0');
+  });
+
+  it('tots els documents amb capçalera declaren 1.2.0 (desembre 2026)', () => {
+    for (const fitxer of DOCS_AMB_CAPÇALERA) {
+      const contingut = readFileSync(join(ROOT, fitxer), 'utf-8');
+      expect(contingut, fitxer).toContain('**Versió:** 1.2.0 (desembre 2026)');
+    }
+    const prd = readFileSync(join(ROOT, 'docs', 'PRD.md'), 'utf-8');
+    expect(prd).toContain('**Versió PRD:** 1.2.0 (desembre 2026)');
+    expect(prd).toContain('**Versió Producte:** v1.2.0 (desembre 2026)');
+  });
+
+  it('no queden etiquetes antigues de versió (1.1 / 1.2 de juny)', () => {
+    const etiquetes = [...DOCS_AMB_CAPÇALERA, 'docs/PRD.md'];
+    for (const fitxer of etiquetes) {
+      const contingut = readFileSync(join(ROOT, fitxer), 'utf-8');
+      expect(contingut, fitxer).not.toMatch(/\*\*Versió:?\*\*:? ?1\.[01] \(/);
+      expect(contingut, fitxer).not.toMatch(/Versió Producte:\*\* v1\.[01] \(/);
+    }
+    const changelog = readFileSync(join(ROOT, 'docs', 'CHANGELOG.md'), 'utf-8');
+    expect(changelog).toContain('## v1.2.0 — ');
+    expect(changelog).toContain('## v1.2.0-rc.1 — ');
+    expect(changelog).not.toContain('en curs');
+  });
+
+  it("L'aplicació i la presentació mostren la mateixa versió", () => {
+    expect(readFileSync(join(ROOT, 'src', 'App.tsx'), 'utf-8')).toContain('V1.2.0');
+    expect(readFileSync(join(ROOT, 'presentacio-sisdas.html'), 'utf-8')).toContain('V1.2.0');
+  });
+});

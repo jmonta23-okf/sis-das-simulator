@@ -63,7 +63,7 @@ No hi ha cap secret dins del repo: `.env*` és al `.gitignore`.
 
 ---
 
-## 🧩 Què hi ha realment (v1.2)
+## 🧩 Què hi ha realment (v1.2.0 · desembre 2026)
 
 | Àrea | Contingut verificat al codi |
 |:-----|:-----------------------------|

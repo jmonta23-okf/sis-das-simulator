@@ -2,7 +2,7 @@
 ### Guia de Respostes sobre Aspectes Tècnics, Usabilitat i Gestió de l'Hospital Blanxart
 **Autor:** Josep Montañà Piqué  
 **Llicència:** GPL-3.0 (Programari) / CC BY-NC-SA 4.0 (Documentació)  
-**Versió:** 1.1 (juny 2026)
+**Versió:** 1.2.0 (desembre 2026)
 
 ---
 

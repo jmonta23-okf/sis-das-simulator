@@ -1,5 +1,6 @@
 # 🏥 SIS-DAS Simulator · Hospital Blanxart
 ### Sistema d'Informació Sanitari Educatiu per a estudiants del CFGS Documentació i Administració Sanitàries
+**Versió:** 1.2.0 (desembre 2026)
 
 Aplicació web per a l'aprenentatge pràctic dels estudiants de **2n curs del CFGS Documentació i Administració Sanitàries (DAS)** a Catalunya. Funciona **localment (offline-first)** amb dades 100 % sintètiques.
 

@@ -4,7 +4,7 @@
 
 **Projecte:** SIS-DAS Simulator · Hospital Blanxart  
 **Stack:** React 19 + TypeScript + Vite 8 + Tailwind CSS v4 + Dexie.js + Zustand  
-**Versió:** 1.2 (Juny 2026)
+**Versió:** 1.2.0 (desembre 2026)
 
 ---
 

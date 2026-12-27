@@ -8,7 +8,9 @@ Totes les dates són orientatives — el projecte s'ha desenvolupat en sessions 
 
 ---
 
-## v1.3 — Enduriment, RGPD i documentació honesta (en curs)
+## v1.2.0 — Versió estable per a l'aula (desembre 2026)
+
+> Versió publicada (tag `v1.2.0`). Consolida el conjunt funcional de juny (`v1.2.0-rc.1`) i l'enduriment de desembre: seguretat, RGPD real, ESLint 0, PWA offline pura i documentació honesta.
 
 ### 🔒 Seguretat i privadesa
 - **Pànic RGPD en 2 passos** (diàleg accessible, confirmació `ESBORRAR`): esborra IndexedDB, `localStorage`, `sessionStorage` i cachés del Service Worker.
@@ -28,7 +30,7 @@ Totes les dates són orientatives — el projecte s'ha desenvolupat en sessions 
 
 ---
 
-## v1.2 — Expansió Curricular (Juny 2026)
+## v1.2.0-rc.1 — Expansió Curricular (Juny 2026)
 
 ### 🆕 Nous mòduls
 
@@ -71,7 +73,7 @@ Totes les dates són orientatives — el projecte s'ha desenvolupat en sessions 
 - Afegits: `docs/PRD.md` (Product Requirements Document)
 - Afegits: `docs/FAQS.md`, `docs/LICENSE-CONTINGUT.md`
 - Actualitzats: `docs/README.md`, `docs/MANUAL_USUARI.md`, `docs/GUIA_DOCENT.md`, `docs/RESUM_EXECUTIU.md`
-- Pendents: `docs/WHITE_PAPER.md`, `docs/MAPA_COMPETENCIES.md` (actualització v1.2)
+- Actualitzats a v1.2.0 (desembre 2026): `docs/WHITE_PAPER.md` i `docs/MAPA_COMPETENCIES.md`
 
 ### 🔮 Pitfalls coneguts (nous a v1.2)
 
@@ -136,14 +138,15 @@ Totes les dates són orientatives — el projecte s'ha desenvolupat en sessions 
 | v1.0-beta | Gen 2026 | 6 | 🟡 Històric |
 | **v1.0** | **Mar 2026** | 7 | ✅ **Complert** |
 | **v1.1** | **Abr 2026** | 9 | ✅ **Complert** |
-| **v1.2** | **Jun 2026** | 11 | ✅ **Complert** |
-| v1.3 | Set 2026 (previst) | 11 | 🚧 Planificació |
+| **v1.2.0-rc.1** | **Jun 2026** | 11 | ✅ Complert (funcionalitats) |
+| **v1.2.0** | **Des 2026** | 13 | ✅ **Complert — versió publicada** |
+| v1.3 | Curs 2026-27 (previst) | 13 | 🚧 Planificació |
 | v2.0 | 2027-2028 (previst) | 13 | 🔮 Futur |
 | v3.0 | 2028-2029 (previst) | 14+ | 🔮 Futur |
 
 ---
 
-## 🔜 Propera Versió (v1.3 — Setembre 2026)
+## 🔜 Propera Versió (v1.3 — curs 2026-27)
 
 ### Planificació prevista
 
@@ -152,4 +155,4 @@ Totes les dates són orientatives — el projecte s'ha desenvolupat en sessions 
 - Actualització de codis CIM-10-ES edició 2026
 - 50+ Trap Cases (ampliació)
 - Correcció de bugs reportats
-- Actualitzar WHITE_PAPER.md i MAPA_COMPETENCIES.md a v1.2
+- Actualitzar WHITE_PAPER.md i MAPA_COMPETENCIES.md a v1.3

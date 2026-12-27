@@ -2,13 +2,13 @@
 ### Sistema d'Informació Sanitari de Simulació Educativa per al CFGS en Documentació i Administració Sanitàries (Hospital Blanxart)
 **Autor:** Josep Montañà Piqué  
 **Llicència:** GPL-3.0 (Programari) / CC BY-NC-SA 4.0 (Documentació)  
-**Versió:** 1.1 (juny 2026)
+**Versió:** 1.2.0 (desembre 2026)
 
 ---
 
 ## 🎯 1. Resum Executiu
 
-El **SIS-DAS Simulator** és una solució de software educatiu dissenyada per cobrir la bretxa existent entre el currículum teòric i la pràctica laboral real dels estudiants del **CFGS en Documentació i Administració Sanitàries (DAS)** a Catalunya. Recrea el Sistema d'Informació Sanitari (SIS) de l'**Hospital Comarcal Blanxart** amb **9 mòduls funcionals**, funcionant de manera local, interactiva i gamificada.
+El **SIS-DAS Simulator** és una solució de software educatiu dissenyada per cobrir la bretxa existent entre el currículum teòric i la pràctica laboral real dels estudiants del **CFGS en Documentació i Administració Sanitàries (DAS)** a Catalunya. Recrea el Sistema d'Informació Sanitari (SIS) de l'**Hospital Comarcal Blanxart** amb **13 àrees funcionals**, funcionant de manera local, interactiva i gamificada.
 
 L'aplicació es basa en una arquitectura **offline-first (PWA)** amb persistència a IndexedDB (Dexie.js), permetent la seva utilització en qualsevol aula d'informàtica sense servidor central.
 
@@ -44,7 +44,7 @@ graph TD
 
 ## 📖 3. Correspondència Curricular
 
-| Mòdul del Simulador | MP Oficial | Novetats v1.1 |
+| Mòdul del Simulador | MP Oficial | Novetats v1.2 |
 |:--------------------|:----------|:--------------|
 | **👥 Admissions** | MP1515 (Gestió de Pacients) | Mapa de 80 llits, altes per rol |
 | **📋 HCE** | MP1518 (Documentació i Arxiu) | Editor amb 5 plantilles + OCR |
@@ -58,7 +58,7 @@ graph TD
 
 ---
 
-## 🆕 4. Noves Funcionalitats v1.1
+## 🆕 4. Noves Funcionalitats v1.2
 
 ### 4.1 Trap Cases (15 casos de codificació)
 Conjunt de 15 casos clínics amb paranys de codificació CIM-10-ES:

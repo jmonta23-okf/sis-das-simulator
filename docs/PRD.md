@@ -5,8 +5,8 @@
 **Projecte:** SIS-DAS Simulator · Hospital Blanxart  
 **Autor:** Josep Montañà Piqué  
 **Llicència:** GPL-3.0 (Programari) / CC BY-NC-SA 4.0 (Continguts)  
-**Versió PRD:** 1.0 (juny 2026)  
-**Versió Producte:** v1.2 (10+ mòduls funcionals)
+**Versió PRD:** 1.2.0 (desembre 2026)  
+**Versió Producte:** v1.2.0 (desembre 2026) · 13 àrees funcionals
 
 ---
 
@@ -49,7 +49,7 @@ Ser la plataforma de simulació sanitària de referència per a la Formació Pro
 |:----|:-------|:---------|
 | ✅ Complert | v1.0 | Nucli operatiu: Admissions, HCE, Codificació, CMBD bàsic |
 | ✅ Complert | v1.1 | GRD Grouper, Export CatSalut, Trap Cases |
-| ✅ Complert | v1.2 | Facturació MP1523, Sostenibilitat MP1708, Ciberseguretat MP1665, Rol actiu, Dashboard BI |
+| ✅ Complert | v1.2.0 | Facturació MP1523, Sostenibilitat MP1708, Ciberseguretat MP1665, Rol actiu, Dashboard BI |
 | 🚧 Previst | v2.0 | Farmàcia MP1524, Connexió amb serveis externs MCP, SNOMED CT, LOINC |
 | 🔮 Futur | v3.0 | Mode multijugador, Intel·ligència artificial per generació automàtica de casos |
 
@@ -300,14 +300,15 @@ No cal servidor: el mode docent s'activa via `?teacher=true` a la URL + un click
 | Lliurament | Data | Contingut |
 |:-----------|:-----|:----------|
 | v1.1 | Abr 2026 | GRD Grouper (51 GRDs), 15 Trap Cases, Export CatSalut (44 regles) |
-| v1.2 | Jun 2026 | Facturació MP1523, Sostenibilitat MP1708, Ciberseguretat MP1665, Rol actiu (9 rols), Dashboard BI, Teacher Dashboard |
+| v1.2.0-rc.1 | Jun 2026 | Facturació MP1523, Sostenibilitat MP1708, Ciberseguretat MP1665, Rol actiu (9 rols), Dashboard BI, Teacher Dashboard |
+| **v1.2.0** | **Des 2026** | **Versió publicada**: enduriment (pànic RGPD, exportació zod anonimitzada, PIN docent), ESLint 0, PWA offline pura i documentació honesta |
 
 ### Fase 3 — Maduració (En curs)
 
 | Lliurament | Data prevista | Contingut |
 |:-----------|:--------------|:----------|
-| v1.3 | Set 2026 | Millores UX/UI basades en feedback de docents, nous casos clínics per a curs 2026-27, actualització CIM-10-ES edició 2026 |
-| v1.4 | Gen 2027 | 50+ Trap Cases, simulació de sessions clíniques completes (admissió→codificació→facturació), gamificació avançada amb rànquings |
+| v1.3 | Curs 2026-27 (previst) | Millores UX/UI basades en feedback de docents, nous casos clínics per a curs 2026-27, actualització CIM-10-ES edició 2026 |
+| v1.4 | 2027 (previst) | 50+ Trap Cases, simulació de sessions clíniques completes (admissió→codificació→facturació), gamificació avançada amb rànquings |
 
 ### Fase 4 — Innovació (Futur)
 
