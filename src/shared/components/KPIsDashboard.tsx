@@ -49,12 +49,12 @@ export const KPIsDashboard: React.FC = () => {
     // Determine weight based on code
     const weights: Record<string, number> = {
       'J15.9': 1.15, // Pneumonia
-      'I50.2': 1.45, // Systolic HF (formerly I50.0)
-      'K35.9': 0.85, // Appendicitis
-      'S72.00': 2.10, // Femur fracture
+      'I50.20': 1.45, 'I50.21': 1.45, 'I50.22': 1.45, 'I50.23': 1.45, // Insuficiència cardíaca sistòlica
+      'K35.80': 0.85, // Apendicitis
+      'S72.002A': 2.10, // Fractura de fèmur
       'C34.90': 2.45, // Lung neoplasm
       'I63.9': 1.85, // Ictus
-      'O82.0': 1.05, // Cesarean
+      'O82': 1.05, // Cesària
     };
     const w = weights[diag] || 1.0;
     return {

@@ -41,10 +41,10 @@ A més, es controla la seva Diabetis mellitus tipus 2 (E11.9) augmentant tempora
     content: `Pacient de 74 anys d'edat que presenta de forma sobtada hemiplègia esquerra i afàsia motora transitòria.
 Es realitza TC cranial urgent que confirma un Ictus isquèmic agut (I63.9).
 Es realitza tractament fibrinolític a la Unitat d'Ictus.
-Antecedents coneguts: Insuficiència cardíaca sistòlica congestiva (I50.2) de base en tractament diürètic de manteniment.
+Antecedents coneguts: Insuficiència cardíaca sistòlica congestiva crònica (I50.22) de base en tractament diürètic de manteniment.
 A l'alta, es recomana rehabilitació motora diària i control per part de cardiologia.`,
     diagPrincipal: 'I63.9',
-    diagsSecundaris: ['I50.2'],
+    diagsSecundaris: ['I50.22'],
     procediments: []
   }
 ];
@@ -65,15 +65,15 @@ const SEQUENCE_EXERCISES = [
   },
   {
     id: 2,
-    scenario: "Pacient que ingressa per operar-se programadament d'una cesària (O82.0). Es codifica com a diagnòstic principal el codi de Nounat nascut a l'hospital (Z38.00) en la fitxa de la mare.",
+    scenario: "Pacient que ingressa per operar-se programadament d'una cesària (O82). El codificador posa com a diagnòstic principal el codi de nounat nascut a l'hospital (Z38.00) a la fitxa de la mare.",
     question: "Quin error normatiu s'ha comès?",
     options: [
       "Cap, el nadó s'ha de codificar sempre primer.",
-      "El codi Z38.00 només s'aplica a l'expedient clínic del nadó, mai en la HCE de la mare, on el diagnòstic principal és el part per cesària (O82.0). (Recomanat)",
+      "Z38.00 està prohibit com a DP al SNS espanyol: el nounat sa no té CMBD propi (els bressols no compten com a llits) i, si emmalalteix, el DP seria la patologia perinatal P05-P96 o, si és una sospita descartada, Z05.-. El DP correcte és el part per cesària (O82). (Recomanat)",
       "S'han de fusionar ambdós codis."
     ],
     correctIdx: 1,
-    explicacio: 'La fitxa de la mare i del nadó són expedients separats. A la mare es codifica el part (O82.0) i al nadó el naixement (Z38.00). Barrejar-los provoca rebutjos immediats a la validació del CMBD CatSalut.',
+    explicacio: 'Fals Amic #1 (Protocol V2.1): Z38 (nascut viu) és un codi americà prohibit com a DP al SNS espanyol. El nounat sa no genera CMBD i, si emmalalteix, el DP és la patologia perinatal (P05-P96) o Z05.- si és una sospita descartada. A la mare es codifica el part (O82).',
     grdImpact: "Evita el rebuig total de l'enviament del CMBD."
   }
 ];

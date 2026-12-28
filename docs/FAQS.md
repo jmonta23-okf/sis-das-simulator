@@ -1,8 +1,8 @@
 # ❓ Preguntes Freqüents (FAQs) · SIS-DAS Simulator
 ### Guia de Respostes sobre Aspectes Tècnics, Usabilitat i Gestió de l'Hospital Blanxart
 **Autor:** Josep Montañà Piqué  
-**Llicència:** GPL-3.0 (Programari) / CC BY-NC-SA 4.0 (Documentació)  
-**Versió:** 1.2.0 (desembre 2026)
+**Llicència:** GPL-3.0 (Programari) / CC BY-SA 4.0 (Documentació)  
+**Versió:** 1.2.1 (desembre 2026)
 
 ---
 
@@ -131,7 +131,7 @@ El mòdul CMBD inclou **10 casos d'hospitalització** per practicar la validaci�
 
 Llicència dual:
 - **Codi Font i Programari**: GNU GPL v3.0
-- **Documentació i Continguts Pedagògics**: CC BY-NC-SA 4.0
+- **Documentació i Continguts Pedagògics**: CC BY-SA 4.0
 - **Autor**: Josep Montañà Piqué
 
 ### 🤖 Què significa "col·laboració home-màquina (IA)"?

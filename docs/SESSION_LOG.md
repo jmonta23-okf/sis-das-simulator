@@ -1,4 +1,4 @@
-# SESSION LOG — SIS-DAS Simulator (v1.2.0 · desembre 2026)
+# SESSION LOG — SIS-DAS Simulator (v1.2.1 · desembre 2026)
 
 Registre compacte de les sessions de treball dels Sprints 0–3. Node Linux 26.12.1; sense `git` al directori fins a la publicació a `jmonta23-okf/sis-das-simulator`.
 
@@ -45,3 +45,12 @@ Registre compacte de les sessions de treball dels Sprints 0–3. Node Linux 26.1
 - Nous: `NOTICE.md` (art. 50 RIA, RGPD/SAGA, art. 32 TRLPI), `AGENTS.md`, `docs/SESSION_LOG.md`, `.github/workflows/ci.yml`.
 - Tests ampliats: `normativeIntegrity.test.ts` comprova que no queda cap IP interna antiga, cap import de tipografies externes, cap xifra inflada de codis CIM-10-ES i cap certificació d'accessibilitat sense auditoria.
 - Verificació final: `tsc -b` 0 errors · `lint` 0 · `npm test` verd · `build` OK (< 2 MB, `dist/sw.js` present).
+
+## Sprint v1.2.1 — Alineació CIE-10-ES 2026, demo i comunitat (desembre 2026)
+
+- Validació de tots els codis «correctes / DP / DS actius» de `seed.ts`, `TrapCases.ts` i `CMBDCases2026.ts` contra `cie10es.db` amb `cie10es_validator.py` → **0 `no_existeix`, 0 `incomplet`** (74 codis actius: 59 DxC + 15 PCS).
+- Substitucions: K35.9→K35.80, O82.0→O82, I50.2→I50.20/21/22, Z52.0→Z52.000, T74.1→T74.11XA, E78.0→E78.00, N18.3→N18.30, Z51.1→Z51.11, S06.0→S06.0X0A, V43.52→V43.52XA; PCS 0QSF0JZ→0LRS0JZ, 0SG00J9→0SG00AJ; NOISE a terminals vàlids.
+- TC#2 reescrit (Fals Amic #1: Z38 prohibit com a DP al SNS); `seed.ts`, regla `EDAT-004` i `GRDGrouper` marcats; TC#8 amb nota Y83/Y84.
+- `wrangler.jsonc`, `CONTRIBUTING.md`, `.github/ISSUE_TEMPLATE/*` (3), README (demo, revisió normativa anual, `SAD-SIM-01`), NOTICE/PRD (`Ordre EDU/10/2020`, `LO 3/2022`, `RD 659/2023`, `SAD-TRANSVERSAL-PROTO-02`), AGENTS (peu Docker + regla anti-al·lucinació), llicència CC BY-SA 4.0.
+- Tests de domini nous; versió 1.2.1 a `package.json`, `package-lock.json`, `src/App.tsx`, `presentacio` i capçaleres de documents.
+- Verificació: `tsc -b` 0 · `lint` 0/0 · `npm test` verd · `build` OK (< 2 MB, `dist/sw.js` generat).

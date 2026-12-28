@@ -332,7 +332,7 @@ export const AcademiaModule: React.FC = () => {
               <div className="hidden print:flex justify-between items-center border-t border-slate-300 pt-4 mt-8 text-[9px] text-slate-400 font-semibold uppercase">
                 <div>Document certificador d'aprenentatge · Hospital Blanxart SIS-DAS</div>
                 <div>Estudiant: {studentName}</div>
-                <div>Llicència: CC BY-NC-SA (Programari: GPL-3.0)</div>
+                <div>Llicència: CC BY-SA (Programari: GPL-3.0)</div>
               </div>
 
               {/* Exportació RGPD: anonimització per defecte + reflexió metacognitiva */}

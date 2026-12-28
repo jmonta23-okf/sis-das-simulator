@@ -1,6 +1,6 @@
 # 🏥 SIS-DAS Simulator · Hospital Blanxart
 ### Sistema d'Informació Sanitari Educatiu per a estudiants del CFGS Documentació i Administració Sanitàries
-**Versió:** 1.2.0 (desembre 2026)
+**Versió:** 1.2.1 (desembre 2026)
 
 Aplicació web per a l'aprenentatge pràctic dels estudiants de **2n curs del CFGS Documentació i Administració Sanitàries (DAS)** a Catalunya. Funciona **localment (offline-first)** amb dades 100 % sintètiques.
 
@@ -102,7 +102,7 @@ Els Sprints 0–3 (neteja base, rigor normatiu, RGPD/zod/PIN, ESLint 0 + PWA + d
 | [`RESUM_EXECUTIU.md`](RESUM_EXECUTIU.md) | 📊 Estat d'implementació i full de ruta |
 | [`MAPA_COMPETENCIES.md`](MAPA_COMPETENCIES.md) | 🗺️ Relació mòduls ↔ MPs oficials |
 | [`FAQS.md`](FAQS.md) | ❓ Preguntes freqüents |
-| [`LICENSE-CONTINGUT.md`](LICENSE-CONTINGUT.md) | ⚖️ Llicència CC BY-NC-SA 4.0 |
+| [`LICENSE-CONTINGUT.md`](LICENSE-CONTINGUT.md) | ⚖️ Llicència CC BY-SA 4.0 |
 | [`../NOTICE.md`](../NOTICE.md) | ⚖️ Ús d'IA (art. 50 RIA), RGPD i art. 32 TRLPI |
 
 ---
@@ -110,7 +110,7 @@ Els Sprints 0–3 (neteja base, rigor normatiu, RGPD/zod/PIN, ESLint 0 + PWA + d
 ## 📄 Llicència i crèdits
 
 - **Codi**: GNU General Public License v3.0 (GPL-3.0) — `LICENSE`
-- **Documentació i continguts**: CC BY-NC-SA 4.0 — `LICENSE-CONTINGUT.md`
+- **Documentació i continguts**: CC BY-SA 4.0 — `LICENSE-CONTINGUT.md`
 - **Autor**: Josep Montañà Piqué
 
 Vegeu `NOTICE.md` per a la declaració d'ús d'IA (art. 50 RIA), les mesures RGPD i la política d'avaluació docent.

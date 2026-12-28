@@ -2,7 +2,7 @@
 
 **Autor i titular dels drets:** Josep Montañà Piqué
 **Repositori:** <https://github.com/jmonta23-okf/sis-das-simulator>
-**Llicència dual:** codi sota GNU GPL v3.0 (`LICENSE`) · documentació i continguts sota CC BY-NC-SA 4.0 (`docs/LICENSE-CONTINGUT.md`)
+**Llicència dual:** codi sota GNU GPL v3.0 (`LICENSE`) · documentació i continguts sota CC BY-SA 4.0 (`docs/LICENSE-CONTINGUT.md`)
 
 ---
 
@@ -36,6 +36,15 @@ Tota la casuística (codis CIM-10-ES, GRD, tarifes, garanties, casos, pacients, 
 
 ---
 
+## 1.4 Marc legal i referències del cicle
+
+- **LO 3/2022**, de 31 de març — ordenació i integració de la Formació Professional (marc general vigent).
+- **RD 659/2023**, de 18 de juliol — desplegament de l'ordenació del Sistema de Formació Professional.
+- **Ordre EDU/10/2020**, de 31 de gener — currículum del CFGS de Documentació i Administració Sanitàries.
+- **Node OKF:** `SAD-SIM-01` · **Protocol:** `SAD-TRANSVERSAL-PROTO-02` (V2.1-Segellada), Protocol d'Auditoria i Codificació Clínica CIE-10-ES (10 «Falsos Amics» EUA vs Espanya).
+
+---
+
 ## 2. Protecció de dades personals (RGPD / LOPDGDD) i SAGA
 
 El simulador tracta únicament **dades fictícies** generades proceduralment. Cap persona real no és identificada ni identificable. Mesures tècniques incorporades:
@@ -57,7 +66,7 @@ El simulador tracta únicament **dades fictícies** generades proceduralment. Ca
 
 - El text de la normativa sanitària citada (Llei 21/2000, Llei 41/2002, LO 5/2000, RD 768/2014, RD 500/2024, RD 69/2015, Decret 354/2002, Ordre SLT/102/2015, RD 605/2003, manuals CMBD-HA, etc.) és **domini públic normatiu** o citació formativa de fonts oficials.
 - Les cites literals breus dels manuals CIE-10-ES / CMBD es fan a títol de **cita docent** emparada per l'**article 32 TRLPI** (dret de cita), amb finalitat il·lustrativa i docent, indicant la font.
-- La resta de continguts didàctics, escenaris, textos i dades sintètiques són originals de l'autor, sota CC BY-NC-SA 4.0.
+- La resta de continguts didàctics, escenaris, textos i dades sintètiques són originals de l'autor, sota CC BY-SA 4.0.
 
 ---
 

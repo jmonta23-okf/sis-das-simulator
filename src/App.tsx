@@ -281,7 +281,7 @@ export const App: React.FC = () => {
               </div>
               <div>
                 <h2 className="font-extrabold text-white text-sm leading-tight">H. Blanxart</h2>
-                <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">Simulator DAS <span className="text-blanxart-blue-400 text-[9px] ml-1">V1.2.0</span></span>
+                <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">Simulator DAS <span className="text-blanxart-blue-400 text-[9px] ml-1">V1.2.1</span></span>
               </div>
             </div>
 
@@ -412,7 +412,7 @@ export const App: React.FC = () => {
             >
               <div className="text-slate-400 font-bold mb-0.5 hover:underline flex items-center justify-center gap-1">
                 <Scale size={10} />
-                Llicència GPL-3.0 / CC BY-NC-SA
+                Llicència GPL-3.0 / CC BY-SA
               </div>
               <div>© 2026 Josep Montañà Piqué</div>
               <div className="text-[8px] text-slate-600 mt-1 flex items-center justify-center gap-0.5">
@@ -526,9 +526,9 @@ export const App: React.FC = () => {
                       <Cpu size={16} />
                     </div>
                     <div className="space-y-1">
-                      <div className="text-xs font-bold text-amber-900">Llicència GPL-3.0 / CC BY-NC-SA i Desenvolupament IA (Josep Montañà Piqué)</div>
+                      <div className="text-xs font-bold text-amber-900">Llicència GPL-3.0 / CC BY-SA i Desenvolupament IA (Josep Montañà Piqué)</div>
                       <p className="text-[11px] text-amber-800 leading-relaxed font-medium">
-                        El codi d'aquest programari és lliure sota la llicència <strong>GNU GPL v3.0</strong>, mentre que la documentació està subjecta a **Creative Commons Reconeixement-NoComercial-CompartirIgual**. Desenvolupat en una aliança col·laborativa <strong>home-màquina (IA)</strong>. Fes clic per revisar els termes de les llicències i el detall de l'avís.
+                        El codi d'aquest programari és lliure sota la llicència <strong>GNU GPL v3.0</strong>, mentre que la documentació està subjecta a **Creative Commons Reconeixement-CompartirIgual**. Desenvolupat en una aliança col·laborativa <strong>home-màquina (IA)</strong>. Fes clic per revisar els termes de les llicències i el detall de l'avís.
                       </p>
                     </div>
                   </div>
@@ -743,7 +743,7 @@ export const App: React.FC = () => {
         </div>
       )}
 
-      {/* MODAL: Credits i Llicència (CC BY-NC-SA i IA) */}
+      {/* MODAL: Credits i Llicència (CC BY-SA i IA) */}
       {showCredits && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in animate-duration-150">
           <div className="bg-white border border-slate-200 rounded-lg shadow-2xl w-full max-w-lg overflow-hidden flex flex-col max-h-[85vh]">
@@ -776,9 +776,9 @@ export const App: React.FC = () => {
                 </div>
 
                 <div className="space-y-1 pt-2 border-t border-slate-200">
-                  <strong className="text-slate-800 block text-xs">📄 Continguts (l'Ànima): CC BY-NC-SA 4.0 🛡️</strong>
+                  <strong className="text-slate-800 block text-xs">📄 Continguts (l'Ànima): CC BY-SA 4.0 🛡️</strong>
                   <p className="text-[11px] text-slate-600">
-                    Els <strong>continguts pedagògics</strong> (500 pacients simulats, 3 casos clínics CIM-10-ES, 30 missions gamificades, diccionari glossari DAS, dades de seed, jerarquies de codificació) estan protegits sota <strong>CC BY-NC-SA 4.0</strong>. Cap editorial, empresa o institució pot comercialitzar, vendre o publicar aquests continguts sense permís exprés de l'autor.
+                    Els <strong>continguts pedagògics</strong> (500 pacients simulats, 3 casos clínics CIM-10-ES, 30 missions gamificades, diccionari glossari DAS, dades de seed, jerarquies de codificació) es distribueixen sota <strong>CC BY-SA 4.0</strong> (atribució + compartir igual): es poden reutilitzar i adaptar mantenint la mateixa llicència.
                   </p>
                 </div>
 

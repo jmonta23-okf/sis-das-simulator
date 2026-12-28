@@ -2,6 +2,7 @@
 
 > Simulador del **Sistema d'Informació Sanitari** per al **CFGS de Documentació i Administració Sanitàries (DAS)**. Aplicació web local (offline-first) amb dades 100 % sintètiques.
 
+**🌐 Demo pública:** <https://sis-das-simulator.jmonta23.workers.dev>  
 **Repositori:** <https://github.com/jmonta23-okf/sis-das-simulator> · **Issues:** <https://github.com/jmonta23-okf/sis-das-simulator/issues> · **Discussions:** <https://github.com/jmonta23-okf/sis-das-simulator/discussions>
 
 ---
@@ -22,7 +23,7 @@
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) | 📋 Historial de versions |
 | [`docs/SESSION_LOG.md`](docs/SESSION_LOG.md) | 🗒️ Registre de sessions de treball (Sprints 0–3) |
 | [`NOTICE.md`](NOTICE.md) | ⚖️ Nota d'ús de la IA (art. 50 RIA), RGPD i art. 32 TRLPI |
-| [`docs/LICENSE-CONTINGUT.md`](docs/LICENSE-CONTINGUT.md) | ⚖️ Llicència CC BY-NC-SA 4.0 (continguts) |
+| [`docs/LICENSE-CONTINGUT.md`](docs/LICENSE-CONTINGUT.md) | ⚖️ Llicència CC BY-SA 4.0 (continguts) |
 | [`AGENTS.md`](AGENTS.md) | 🤖 Instruccions per a agents que treballin al repo |
 
 ---
@@ -63,7 +64,7 @@ No hi ha cap secret dins del repo: `.env*` és al `.gitignore`.
 
 ---
 
-## 🧩 Què hi ha realment (v1.2.0 · desembre 2026)
+## 🧩 Què hi ha realment (v1.2.1 · desembre 2026)
 
 | Àrea | Contingut verificat al codi |
 |:-----|:-----------------------------|
@@ -83,6 +84,19 @@ No hi ha cap secret dins del repo: `.env*` és al `.gitignore`.
 
 ---
 
+## 📋 Revisió normativa anual
+
+| Àmbit | Referència vigent | Data | Pròxima revisió |
+|:------|:------------------|:-----|:----------------|
+| Codificació clínica | **CIE-10-ES 6a edició** (gener 2026) | Gen 2026 | Curs 2027-28 |
+| Tarifes públiques | **Tarifes CatSalut (referència 2026)** | 2026 | Curs 2027-28 |
+
+- **Node OKF:** `SAD-SIM-01` (SIS-DAS Simulator · Hospital Blanxart), dins el graf `OKF-GRAF-SAD`.
+- **Marc legal:** `Ordre EDU/10/2020` (currículum del CFGS DAS) · `LO 3/2022` (ordenació i integració de la FP) · `RD 659/2023` (desplegament del Sistema de FP).
+- **Protocol de codificació:** `SAD-TRANSVERSAL-PROTO-02` (V2.1-Segellada) — blindatge anti-al·lucinació CIE-10-ES.
+
+---
+
 ## 🔐 Privadesa i RGPD
 
 - Totes les dades viuen al navegador (**IndexedDB**); res no s'envia a cap servidor.
@@ -98,6 +112,6 @@ No hi ha cap secret dins del repo: `.env*` és al `.gitignore`.
 
 ---
 
-**Llicència:** codi sota **GNU GPL v3.0** (`LICENSE`); documentació i continguts sota **CC BY-NC-SA 4.0** (`docs/LICENSE-CONTINGUT.md`). Vegeu `NOTICE.md` per a l'ús d'IA, RGPD i art. 32 TRLPI.
+**Llicència:** codi sota **GNU GPL v3.0** (`LICENSE`); documentació i continguts sota **CC BY-SA 4.0** (`docs/LICENSE-CONTINGUT.md`). Vegeu `NOTICE.md` per a l'ús d'IA, RGPD i art. 32 TRLPI.
 
 **Autor:** Josep Montañà Piqué

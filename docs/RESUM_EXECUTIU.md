@@ -1,8 +1,8 @@
 # 📊 Resum Executiu · SIS-DAS Simulator
 ### Estat d'Implementació de les Funcionalitats i Full de Ruta
 **Autor:** Josep Montañà Piqué  
-**Llicència:** GPL-3.0 (Programari) / CC BY-NC-SA 4.0 (Documentació)  
-**Versió:** 1.2.0 (desembre 2026)
+**Llicència:** GPL-3.0 (Programari) / CC BY-SA 4.0 (Documentació)  
+**Versió:** 1.2.1 (desembre 2026)
 
 ---
 
@@ -117,5 +117,5 @@ Permetre al docent crear traps cases i casos CMBD personalitzats des d'un formul
 - **Autor i Propietari dels Drets**: Josep Montañà Piqué
 - **Llicència Dual**:
   - **Codi de l'Aplicació**: GNU General Public License v3.0 (GPL-3.0)
-  - **Documentació i Continguts**: CC BY-NC-SA 4.0
+  - **Documentació i Continguts**: CC BY-SA 4.0
 - **Avís Co-creatiu IA**: Desenvolupament sota model d'aliança home-màquina, utilitzant IA com a assistent tècnic i generador de dades clíniques sintètiques sota la supervisió pedagògica de l'autor humà.

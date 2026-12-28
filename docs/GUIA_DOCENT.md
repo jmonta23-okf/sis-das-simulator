@@ -243,7 +243,7 @@ El simulador incorpora un **Mode Avaluació**:
 ## 📄 8. Llicència i Crèdits
 
 - **Codi de l'Aplicació**: GNU General Public License v3.0 (GPL-3.0)
-- **Documentació i Continguts Associats**: CC BY-NC-SA 4.0
+- **Documentació i Continguts Associats**: CC BY-SA 4.0
 - **Autor**: Josep Montañà Piqué
 
 **Nota de Desenvolupament Co-creatiu (IA)**: El simulador és fruit d'un procés de col·laboració home-màquina, on s'han aprofitat tecnologies de modelatge de llenguatge per al disseny de la base de dades Dexie, dades clíniques simulades i escriptura de codi. L'autor humà ha validat tots els mòduls per mantenir el rigor acadèmic i metodològic del títol oficial de CFGS DAS.

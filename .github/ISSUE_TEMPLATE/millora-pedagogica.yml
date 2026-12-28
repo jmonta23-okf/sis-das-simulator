@@ -1,0 +1,34 @@
+name: "🎓 Millora pedagògica"
+description: Proposta d'activitat, cas, guia docent o instrument d'avaluació
+labels: [pedagogia]
+body:
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Proposta
+      description: Què vols ensenyar i com
+    validations:
+      required: true
+  - type: dropdown
+    id: mp
+    attributes:
+      label: Mòdul professional
+      options:
+        - MP1515
+        - MP1518
+        - MP1517-19-20
+        - MP1522
+        - MP1523
+        - MP1521
+        - MP1524
+        - MP1708
+        - MP1665
+        - Transversal
+  - type: textarea
+    id: avaluacio
+    attributes:
+      label: Com s'avaluaria (RA/CA o rúbrica)
+  - type: textarea
+    id: context
+    attributes:
+      label: Context d'aula (curs, grup, hores)

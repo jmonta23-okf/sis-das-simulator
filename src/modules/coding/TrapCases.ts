@@ -49,21 +49,21 @@ Error: Prioritzar la malaltia crònica per sobre de la causa d'ingrés.`,
   },
   {
     id: 2,
-    titol: "La mare que va donar a llum un codi",
+    titol: "El nounat que no ha de ser al CMBD",
     dificultat: 'bronze',
     tipus: 'nounat',
-    escenari: `Pacient de 34 anys (dona) que ingressa programadament per cesària (O82.0). El nadó neix sense complicacions. El codificador posa:
+    escenari: `Pacient de 34 anys (dona) que ingressa programadament per cesària (O82). El nadó neix sa, sense complicacions. El codificador posa:
 
 DP: Z38.00 (Nounat únic nascut a l'hospital)
-DS: O82.0
+DS: O82
 
-Error: El codi Z38.00 pertany a l'HCI del nadó, no al CMBD de la mare.`,
+Error: al SNS espanyol Z38 NO s'assigna com a DP (Fals Amic #1 del Protocol V2.1).`,
     codiAssignatDP: 'Z38.00',
-    codisAssignatsDS: ['O82.0'],
-    codiCorrecteDP: 'O82.0',
+    codisAssignatsDS: ['O82'],
+    codiCorrecteDP: 'O82',
     codisCorrectesDS: [],
-    explicacio: `La fitxa de la mare i del nadó són expedients SEPARATS. Al CMBD de la mare, el DP és el procediment obstètric (O82.0). El nadó té el seu propi CMBD amb Z38.00. Barrejar-los provoca rebuig automàtic.`,
-    normativa: 'Instrucció 02/2020 CatSalut: "Els nounats es registren en un CMBD propi i independent del de la mare."',
+    explicacio: `Al CMBD de la mare el DP és el part per cesària (O82). El nounat sa NO genera cap CMBD: els bressols no compten com a llits hospitalaris ni s'obre història separada al nounat sa. Si emmalalteix, el DPx és la patologia perinatal (P05-P96); si es tracta d'una observació per una sospita que es descarta, s'utilitza Z05.-. Z38 (nascut viu) és un codi americà: prohibit com a DP al SNS espanyol.`,
+    normativa: 'Manual CIE-10-ES 2026, Cap. 16, §16.2 (Fals Amic #1, Protocol V2.1): "Prohibit assignar Z38 al SNS espanyol: els bressols no computen com a llits hospitalaris ni s\'obre història separada al nounat sa. Si emmalalteix, el DPx és la patologia perinatal (P05-P96); si s\'avalua per una sospita que es descarta, s\'usa Z05.-".',
     impacteGRD: 'GRD 373 (Cesària, pes 0.9421) → ERROR: GRD 795 (Nounat sa, pes 0.2345). Pèrdua de 0.7080 punts i rebuig total de l\'enviament.',
     puntsXP: 20
   },
@@ -102,10 +102,10 @@ Error: Utilitzar un codi de símptoma quan existeix un diagnòstic definitiu.`,
     codiAssignatDP: 'R10.31',
     codisAssignatsDS: [],
     procedimentAssignat: '0DTJ4ZZ',
-    codiCorrecteDP: 'K35.9',
+    codiCorrecteDP: 'K35.80',
     codisCorrectesDS: [],
     procedimentCorrecte: '0DTJ4ZZ',
-    explicacio: `R10.31 és un codi de símptomes (capítol XVIII) que només s'usa com a DP si NO s'ha pogut establir un diagnòstic definitiu. Si hi ha apendicitis confirmada, el DP és K35.9.`,
+    explicacio: `R10.31 és un codi de símptomes (capítol XVIII) que només s'usa com a DP si NO s'ha pogut establir un diagnòstic definitiu. Si hi ha apendicitis confirmada, el DP és K35.80.`,
     normativa: 'Oficina Tècnica CIM-10-ES: "Els codis del capítol XVIII (signes i símptomes) no s\'utilitzen com a DP si existeix un codi diagnòstic definit del capítol I-XVII."',
     impacteGRD: 'GRD 200 (Signes/símptomes, pes 0.7234) → GRD 168 (Apendicitis, pes 1.2134). Diferència: +0.49 punts, ~1.570€ més.',
     puntsXP: 20
@@ -115,13 +115,13 @@ Error: Utilitzar un codi de símptoma quan existeix un diagnòstic definitiu.`,
     titol: "El gènere impossible",
     dificultat: 'bronze',
     tipus: 'genere',
-    escenari: `Pacient de 31 anys, sexe MASCULÍ (M), intervé d'una cesària programada (O82.0).
+    escenari: `Pacient de 31 anys, sexe MASCULÍ (M), intervé d'una cesària programada (O82).
 
 El codificador posa:
-DP: O82.0
+DP: O82
 
 Error: Un home no pot tenir un codi d'embaràs/part. El sistema de validació CatSalut rebutja automàticament.`,
-    codiAssignatDP: 'O82.0',
+    codiAssignatDP: 'O82',
     codisAssignatsDS: [],
     codiCorrecteDP: undefined, // Cas impossible de resoldre: error de registre
     codisCorrectesDS: [],
@@ -156,12 +156,12 @@ Error: Codificar el primari com a DP quan l'ingrés és exclusiu per tractar la 
     titol: "L'edat prohibida",
     dificultat: 'bronze',
     tipus: 'edat',
-    escenari: `Pacient de 8 anys que ingressa per una cesària programada (O82.0). El codificador no detecta l'error i assigna el codi al CMBD.
+    escenari: `Pacient de 8 anys que ingressa per una cesària programada (O82). El codificador no detecta l'error i assigna el codi al CMBD.
 
 El sistema de validació hauria de rebutjar-ho automàticament, però suposem que no ho fa.
 
-Error: Edat incompatible amb un codi obstètric (O82.0).`,
-    codiAssignatDP: 'O82.0',
+Error: Edat incompatible amb un codi obstètric (O82).`,
+    codiAssignatDP: 'O82',
     codisAssignatsDS: [],
     codiCorrecteDP: undefined, // Error impossible
     codisCorrectesDS: [],
@@ -187,7 +187,7 @@ Error: L'anafilaxi per fàrmac correctament administrat es codifica com a efecte
     codiCorrecteDP: 'J15.9',
     codisCorrectesDS: ['T88.6XXA', 'T36.0X5A'],
     explicacio: `Segons la normativa CIE-10-ES 6a Ed (Cap 19, 19.7.2): "Debe codificarse en primer lugar la afección o manifestación (efecto adverso) seguido del código del fármaco que produjo el efecto adverso (T36-T50)." Per a una reacció anafilàctica per fàrmac correcte: primer T88.6XXA (Reacció anafilàctica per efecte advers de fàrmac), després T36.0X5A (Efecte advers de penicil·lines). El DP és el motiu d'ingrés (pneumònia J15.9). T78.2 és per a xoc anafilàctic de CAUSA DESCONEGUDA.`,
-    normativa: 'CIE-10-ES 6a Ed (Cap 19, 19.7.1 i 19.7.2): "Efecto adverso, envenenamiento e infradosificación (T36-T50)". Exemple oficial: "Reacción anafiláctica por hipersensibilidad a medicación antidepresiva → T88.6XXA + T43.205A". NO s\'usa Z88.0 (al·lèrgia) com a substitut del codi de fàrmac.',
+    normativa: 'NOTA Y83/Y84: T88.6XXA + T36.0X5A NO porten Y83/Y84 perquè és un efecte advers de fàrmac, no una complicació de procediment (T80-T88). CIE-10-ES 6a Ed (Cap 19, 19.7.1 i 19.7.2): "Efecto adverso, envenenamiento e infradosificación (T36-T50)". Exemple oficial: "Reacción anafiláctica por hipersensibilidad a medicación antidepresiva → T88.6XXA + T43.205A". NO s\'usa Z88.0 (al·lèrgia) com a substitut del codi de fàrmac.',
     impacteGRD: 'L\'error de codificació (T78.2 sense T36.0X5A) provoca pèrdua d\'informació sobre el fàrmac causal. L\'impacte econòmic al GRD és mínim (GRD 194), però l\'error conceptual és greu per a l\'anàlisi de RAM.',
     puntsXP: 50
   },
@@ -196,17 +196,17 @@ Error: L'anafilaxi per fàrmac correctament administrat es codifica com a efecte
     titol: "L'accident de cotxe a l'hospital",
     dificultat: 'or',
     tipus: 'externes',
-    escenari: `Pacient ingressat per fractura de fèmur esquerre (S72.002A) degut a un accident de trànsit (V43.52 - Conductor de cotxe lesionat en col·lisió).
+    escenari: `Pacient ingressat per fractura de fèmur esquerre (S72.002A) degut a un accident de trànsit (V43.52XA - Conductor de cotxe lesionat en col·lisió).
 
 El codificador posa:
-DP: V43.52 (Causa externa - accident trànsit)
+DP: V43.52XA (Causa externa - accident trànsit)
 DS: S72.002A
 
 Error: Utilitzar un codi de causa externa (V-capítol XX) com a Diagnòstic Principal.`,
-    codiAssignatDP: 'V43.52',
+    codiAssignatDP: 'V43.52XA',
     codisAssignatsDS: ['S72.002A'],
     codiCorrecteDP: 'S72.002A',
-    codisCorrectesDS: ['V43.52'],
+    codisCorrectesDS: ['V43.52XA'],
     explicacio: `Els codis del capítol XX (Causes externes: V, W, X, Y) MAI són DP. Són codis complementaris que descriuen l'origen de la lesió. El DP és la lesió en si (S72.002A) i la causa externa es col·loca com a DS.`,
     normativa: 'CIM-10-ES: "Els codis V, W, X, Y de causa externa són secundaris i mai poden ser diagnòstic principal." CatSalut rebutja CMBD amb V/W/X/Y com a DP.',
     impacteGRD: 'ERROR GREU DE VALIDACIÓ: Codi causa externa com a DP. Rebuig de l\'enviament al CatSalut.',
@@ -279,17 +279,17 @@ Error: Col·locar un codi de procediment (CIM-10-SCP) al camp de diagnòstic.`,
     tipus: 'z_codi',
     escenari: `Pacient de 34 anys que ingressa per asma greu (J45.909) que requereix ingrés a planta. Durant l'ingrés, el pacient demana un control rutinari de la seva condició de donant de sang (no urgent). El codificador posa:
 
-DP: Z52.0 (Donant de sang)
+DP: Z52.000 (Donant de sang)
 DS: J45.909
 
 Error: Utilitzar un Z-codi (factors que afecten l'estat de salut) com a DP.`,
-    codiAssignatDP: 'Z52.0',
+    codiAssignatDP: 'Z52.000',
     codisAssignatsDS: ['J45.909'],
     codiCorrecteDP: 'J45.909',
-    codisCorrectesDS: ['Z52.0'],
-    explicacio: `Els Z-codis descriuen circumstàncies que NO constitueixen un trastorn o malaltia activa. El Z52.0 és rellevant per a la història del pacient però NO és el motiu de l'ingrés. Només s'usa Z-codi com a DP si l'ingrés és específicament per a aquesta circumstància (ex: Z38 per nounat).`,
+    codisCorrectesDS: ['Z52.000'],
+    explicacio: `Els Z-codis descriuen circumstàncies que NO constitueixen un trastorn o malaltia activa. El Z52.000 és rellevant per a la història del pacient però NO és el motiu de l'ingrés. Només s'usa Z-codi com a DP si l'ingrés és específicament per a aquesta circumstància (ex: Z38 per nounat).`,
     normativa: 'CIM-10-ES: "Z-codis (Z00-Z99) són per a troballes o circumstàncies que no són una malaltia o lesió actual. Només són DP quan no hi ha cap altre codi diagnòstic que descrigui el motiu d\'ingrés."',
-    impacteGRD: 'Amb Z52.0 com a DP el cas no s\'agrupa correctament (error de validació: Z-codi com a DP) i es perd el GRD 202 (Asma, pes 0.8876). En corregir-lo a J45.909 com a DP, el cas es reubica al GRD respiratori 202.',
+    impacteGRD: 'Amb Z52.000 com a DP el cas no s\'agrupa correctament (error de validació: Z-codi com a DP) i es perd el GRD 202 (Asma, pes 0.8876). En corregir-lo a J45.909 com a DP, el cas es reubica al GRD respiratori 202.',
     puntsXP: 30
   },
   {

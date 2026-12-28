@@ -1,0 +1,41 @@
+name: "🧾 Error normatiu o de codi"
+description: Un codi CIE-10-ES, una regla o una cita normativa sembla incorrecta
+labels: [normativa, coding]
+body:
+  - type: input
+    id: codi
+    attributes:
+      label: Codi o regla
+      placeholder: "K35.80 · Z38 · EDAT-004 · Trap Case #4 · CMBD-007"
+    validations:
+      required: true
+  - type: textarea
+    id: que
+    attributes:
+      label: Què és incorrecte i què hauria de ser
+    validations:
+      required: true
+  - type: input
+    id: font
+    attributes:
+      label: Font oficial (manual, capítol i apartat, o sortida de cie10es_validator.py)
+      placeholder: "CIE-10-ES 6a ed. 2026, Cap. 16 §16.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: activitat
+    attributes:
+      label: On apareix
+      options:
+        - Trap Case
+        - Cas CMBD
+        - Catàleg / cercador
+        - Regla CatSalut
+        - Documentació
+        - Altres
+  - type: checkboxes
+    id: revisio
+    attributes:
+      label: Comprovació prèvia
+      options:
+        - label: He validat el codi amb la taula oficial o amb cie10es_validator.py

@@ -2,9 +2,27 @@
 
 **Projecte:** Simulador SIS-DAS (CFGS Documentació i Administració Sanitàries)  
 **Autor:** Josep Montañà Piqué  
-**Llicència:** GPL-3.0 (Programari) / CC BY-NC-SA 4.0 (Continguts)
+**Llicència:** GPL-3.0 (Programari) / CC BY-SA 4.0 (Continguts)
 
 Totes les dates són orientatives — el projecte s'ha desenvolupat en sessions iteratives d'agost 2025 a juny 2026.
+
+---
+
+## v1.2.1 — Alineació CIE-10-ES 2026 i comunitat (desembre 2026)
+
+### 🧾 Codis CIE-10-ES alineats amb la taula oficial 2026 (`cie10es.db`)
+- Substitucions pels terminals oficials: `K35.9` → `K35.80`, `O82.0` → `O82`, `I50.2` → `I50.20`/`I50.21`/`I50.22`, `Z52.0` → `Z52.000`, `T74.1` → `T74.11XA`, `E78.0` → `E78.00`, `N18.3` → `N18.30`, `Z51.1` → `Z51.11`, `S06.0` → `S06.0X0A`, `V43.52` → `V43.52XA`.
+- PCS: `0QSF0JZ` → `0LRS0JZ` i `0SG00J9` → `0SG00AJ`. Codis de soroll (NOISE) convertits a terminals vàlids.
+- **Trap Case #2 reescrit** segons el **Fals Amic #1** del Protocol V2.1: **Z38 prohibit com a DP al SNS espanyol** (bressols ≠ llits; nounat sa sense CMBD; si emmalalteix P05–P96; si sospita descartada Z05.-). `seed.ts`, la regla `EDAT-004` i `GRDGrouper` ho marquen.
+- Trap Case #8 manté `T88.6XXA` + `T36.0X5A` **sense Y83/Y84** (efecte advers de fàrmac, no complicació de procediment), amb nota explicativa.
+
+### 🏗️ Infra i comunitat
+- Nou `wrangler.jsonc` (Cloudflare Workers, assets estàtics amb fallback SPA) i exclusió de `wrangler.json`/`.assetsignore` del precache del Service Worker.
+- `CONTRIBUTING.md` i `.github/ISSUE_TEMPLATE/` (bug, error normatiu o de codi, millora pedagògica).
+- `README.md`: demo pública, taula de **revisió normativa anual**, node OKF `SAD-SIM-01` i marc legal (`Ordre EDU/10/2020`, `LO 3/2022`, `RD 659/2023`).
+- `NOTICE.md` i `docs/PRD.md`: referències legals i protocol `SAD-TRANSVERSAL-PROTO-02` (V2.1-Segellada).
+- Llicència de continguts unificada a **CC BY-SA 4.0** (abans CC BY-NC-SA 4.0).
+- Tests de domini nous: TrapCases, 44 regles de `CMBDExportCatSalut`, 10 casos CMBD i `billingData`.
 
 ---
 
@@ -57,7 +75,7 @@ Totes les dates són orientatives — el projecte s'ha desenvolupat en sessions 
 - **Sistema de Missions Automàtiques**: `triggerAuditLog()` comprova `MISSION_AUTOCOMPLETE[]` i completa missions automàticament
 - **Redirecció per rol**: `useEffect` redirigeix al Dashboard si el rol actual no té accés al mòdul actiu
 - **Exportació JSON docent**: `exportService.ts` afegeix competències `sostenibilitat` i `errorsPermis`
-- **Llicència dual**: Separació formal de `LICENSE` (GPL-3.0) i `LICENSE-CONTINGUT.md` (CC BY-NC-SA 4.0)
+- **Llicència dual**: Separació formal de `LICENSE` (GPL-3.0) i `LICENSE-CONTINGUT.md` (CC BY-SA 4.0)
 
 ### 🐛 Correccions
 

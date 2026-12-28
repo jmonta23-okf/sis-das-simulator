@@ -45,7 +45,7 @@ export const CMBDModule: React.FC = () => {
     // Rule 3: Obstetric code on Male patient
     // Obstetric codes start with 'O' in ICD-10
     if (r.diagnosticPrincipal.startsWith('O') && r.sexe === 'M') {
-      errors.push('CRÍTIC: Incompatibilitat de gènere - Codi obstètric (part O82.0) en pacient masculí.');
+      errors.push('CRÍTIC: Incompatibilitat de gènere - Codi obstètric (part O82) en pacient masculí.');
     }
 
     // Rule 4: Outlier length of stays (>30 days)
@@ -263,7 +263,7 @@ export const CMBDModule: React.FC = () => {
                   // Simulate some conflicts for students to solve
                   const mockConflictRecord = { ...r };
                   if (idx === 0) {
-                    mockConflictRecord.diagnosticPrincipal = 'O82.0'; // Part por cesarea
+                    mockConflictRecord.diagnosticPrincipal = 'O82'; // Part per cesària
                     mockConflictRecord.sexe = 'M'; // Male!
                   }
                   
@@ -291,7 +291,7 @@ export const CMBDModule: React.FC = () => {
                       </div>
 
                       {/* Action to resolve */}
-                      {mockConflictRecord.sexe === 'M' && mockConflictRecord.diagnosticPrincipal === 'O82.0' && (
+                      {mockConflictRecord.sexe === 'M' && mockConflictRecord.diagnosticPrincipal === 'O82' && (
                         <button
                           onClick={() => handleFixValidation(mockConflictRecord)}
                           className="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold text-[10px] px-2.5 py-1 rounded transition-all ml-auto"

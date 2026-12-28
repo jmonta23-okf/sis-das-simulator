@@ -230,11 +230,11 @@ export const CATSALUT_RULES: CatSalutRule[] = [
     missatgeError: (r) => `Codi perinatal P en pacient de ${r.edatIngres} anys`
   },
   {
-    codi: 'EDAT-004', nom: 'Z38 (nounat) requereix edat < 1 any',
+    codi: 'EDAT-004', nom: 'Z38 prohibit com a DP al SNS (Fals Amic #1)',
     severitat: 'CRITIC',
-    descripcio: 'El codi de nounat Z38 només és vàlid per a edat < 1 any',
-    validar: (r) => !(r.diagnosticPrincipal.startsWith('Z38') && r.edatIngres > 0),
-    missatgeError: (r) => `Codi de nounat Z38 en pacient de ${r.edatIngres} anys`
+    descripcio: 'Protocol V2.1, Fals Amic #1: Z38 (nascut viu) no s\'assigna com a DP al SNS espanyol. Els bressols no compten com a llits hospitalaris ni s\'obre CMBD separat al nounat sa; si emmalalteix el DP és P05-P96 i, si és una sospita descartada, Z05.-',
+    validar: (r) => !r.diagnosticPrincipal.startsWith('Z38'),
+    missatgeError: (r) => `Z38 prohibit com a DP al SNS (Fals Amic #1): ${r.diagnosticPrincipal}`
   },
 
   // ─── REGLES DE COMPLICACIONS ───
@@ -326,7 +326,7 @@ export const CATSALUT_RULES: CatSalutRule[] = [
       if (r.codiProcedencia !== 'URGENCIES') return true;
       const dp = r.diagnosticPrincipal;
       // Codis no urgents: I10, E11, M17, J45 sense agudització, Z...
-      const noUrgents = ['I10', 'E11', 'M17', 'Z38', 'J45'];
+      const noUrgents = ['I10', 'E11', 'M17', 'J45'];
       return !noUrgents.some(p => dp.startsWith(p));
     },
     missatgeError: (r) => `Procedència URGENCIES amb DP "${r.diagnosticPrincipal}" que no sembla urgent`

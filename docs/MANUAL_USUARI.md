@@ -234,7 +234,7 @@ Si un alumne exporta en dies diferents, el sistema **substitueix automàticament
 
 Llicència dual:
 - **Codi de l'Aplicació**: GNU General Public License v3.0 (GPL-3.0)
-- **Documentació i Continguts**: CC BY-NC-SA 4.0
+- **Documentació i Continguts**: CC BY-SA 4.0
 - **Autor**: Josep Montañà Piqué
 
 **Avís IA**: Programari desenvolupat en col·laboració home-màquina. La IA ha col·laborat en el codi, generació de dades sintètiques i estructura tècnica. L'autor humà ha validat acadèmicament tots els continguts.

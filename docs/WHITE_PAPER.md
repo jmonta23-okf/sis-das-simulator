@@ -1,8 +1,8 @@
 # 🏥 White Paper · SIS-DAS Simulator
 ### Sistema d'Informació Sanitari de Simulació Educativa per al CFGS en Documentació i Administració Sanitàries (Hospital Blanxart)
 **Autor:** Josep Montañà Piqué  
-**Llicència:** GPL-3.0 (Programari) / CC BY-NC-SA 4.0 (Documentació)  
-**Versió:** 1.2.0 (desembre 2026)
+**Llicència:** GPL-3.0 (Programari) / CC BY-SA 4.0 (Documentació)  
+**Versió:** 1.2.1 (desembre 2026)
 
 ---
 
@@ -108,7 +108,7 @@ Selector de 9 rols amb implicacions funcionals:
 ## 📄 6. Llicència
 
 - **Codi Font i Programari**: GNU General Public License v3.0 (GPL-3.0)
-- **Continguts, Guies i Documentació**: CC BY-NC-SA 4.0
+- **Continguts, Guies i Documentació**: CC BY-SA 4.0
 - **Autor**: Josep Montañà Piqué
 
 ---

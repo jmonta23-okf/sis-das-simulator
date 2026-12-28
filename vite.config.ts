@@ -27,6 +27,8 @@ function llistarFitxers(dir: string, base: string = dir): string[] {
  *   i el fa servir com a nom de caché (`sis-das-<hash>`).
  * - Precacheja tots els fitxers reals del build (assets, index.html, manifest,
  *   icones…) perquè l'aplicació funcioni offline des del primer carregament.
+ *   Exclou `sw.js`, els `.map` i els artefactes de Cloudflare (`wrangler.json`,
+ *   `.assetsignore`).
  * - Estratègies: navegació SPA network-first amb fallback a /index.html;
  *   /assets/* cache-first; resta cache-first amb xarxa de reserva.
  * - `activate` esborra les cachés `sis-das-*` antigues; missatge SKIP_WAITING
@@ -44,7 +46,7 @@ function sisDasServiceWorker(): Plugin {
       if (!outDir || !existsSync(outDir)) return;
 
       const fitxers = llistarFitxers(outDir)
-        .filter((f) => f !== 'sw.js' && !f.endsWith('.map'))
+        .filter((f) => f !== 'sw.js' && !f.endsWith('.map') && f !== 'wrangler.json' && f !== '.assetsignore')
         .sort();
 
       const hash = createHash('sha256');

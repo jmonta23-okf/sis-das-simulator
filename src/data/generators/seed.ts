@@ -58,13 +58,13 @@ const SERVICES = [
 
 export const CIM10_CODES = [
   { codi: 'J15.9', desc: 'Pneumònia bacteriana, no especificada', descEn: 'Bacterial pneumonia, unspecified', cat: 'Respiratori', validDP: true },
-  { codi: 'I50.2', desc: 'Insuficiència cardíaca sistòlica (congestiva)', descEn: 'Systolic (congestive) heart failure', cat: 'Cardiologia', validDP: true },
-  { codi: 'K35.9', desc: 'Apendicitis aguda, no especificada', descEn: 'Acute appendicitis, unspecified', cat: 'Cirurgia General', validDP: true },
+  { codi: 'I50.20', desc: 'Insuficiència cardíaca sistòlica (congestiva), no especificada', descEn: 'Systolic (congestive) heart failure, unspecified', cat: 'Cardiologia', validDP: true },
+  { codi: 'K35.80', desc: 'Apendicitis aguda, no especificada', descEn: 'Acute appendicitis, unspecified', cat: 'Cirurgia General', validDP: true },
   { codi: 'S72.009A', desc: 'Fractura de part no especificada del coll de fèmur sense especificació de lateralitat, contacte inicial per fractura tancada', descEn: 'Fracture of unspecified part of unspecified neck of femur, initial encounter for closed fracture', cat: 'Traumatologia', validDP: true },
   { codi: 'S72.002A', desc: 'Fractura de part no especificada del coll de fèmur esquerre, contacte inicial per fractura tancada', descEn: 'Fracture of unspecified part of neck of left femur, initial encounter for closed fracture', cat: 'Traumatologia', validDP: true },
   { codi: 'C34.90', desc: 'Neoplàsia maligna de bronquis o pulmó', descEn: 'Malignant neoplasm of bronchus or lung', cat: 'Pneumologia', validDP: true },
   { codi: 'I63.9', desc: 'ICTUS isquèmic', descEn: 'Cerebral infarction, unspecified', cat: 'Neurologia', validDP: true },
-  { codi: 'O82.0', desc: 'Cesària programada o d\'urgència', descEn: 'Single cesarean delivery', cat: 'Ginecologia', validDP: true },
+  { codi: 'O82', desc: 'Admissió per part per cesària sense indicació', descEn: 'Admission for cesarean delivery without indication', cat: 'Ginecologia', validDP: true },
   { codi: 'E11.9', desc: 'Diabetis mellitus tipus 2 sense complicacions', descEn: 'Type 2 diabetes mellitus without complications', cat: 'Digestiu', validDP: false },
   { codi: 'N39.0', desc: 'Infecció de vies urinàries', descEn: 'Urinary tract infection, unspecified site', cat: 'Digestiu', validDP: true },
   { codi: 'M17.9', desc: 'Artrosi de genoll', descEn: 'Osteoarthritis of knee, unspecified', cat: 'Traumatologia', validDP: false },
@@ -75,7 +75,8 @@ export const CIM10_CODES = [
   { codi: 'N17.9', desc: 'Insuficiència renal aguda', descEn: 'Acute kidney failure, unspecified', cat: 'Digestiu', validDP: false },
   { codi: 'G40.909', desc: 'Epilèpsia, no especificada', descEn: 'Epilepsy, unspecified', cat: 'Neurologia', validDP: true },
   { codi: 'L03.90', desc: 'Cel·lulitis, no especificada', descEn: 'Cellulitis, unspecified', cat: 'Traumatologia', validDP: true },
-  { codi: 'Z38.00', desc: 'Nounat únic nascut a l\'hospital', descEn: 'Single liveborn infant, born in hospital', cat: 'Pediatria', validDP: true }
+  // Fals Amic #1 (Protocol V2.1): Z38 és un codi americà — prohibit com a DP al SNS espanyol.
+  { codi: 'Z38.00', desc: 'Nounat únic nascut a l\'hospital (NO vàlid com a DP al SNS)', descEn: 'Single liveborn infant, born in hospital', cat: 'Pediatria', validDP: false }
 ];
 
 export const PROCEDIMENT_CODES = [
@@ -90,32 +91,32 @@ export const PROCEDIMENT_CODES = [
 export const NOISE_CIM10_CODES = [
   // Cas 1 - Traumatologia (Fractura fèmur esquerre S72.002A)
   { codi: 'S72.001A', desc: 'Fractura de part no especificada del coll de fèmur dret, contacte inicial', descEn: 'Fracture of neck of right femur, initial encounter', cat: 'Traumatologia', validDP: true },
-  { codi: 'S72.10', desc: 'Fractura pertrocanteriana de fèmur, no especificada', descEn: 'Pertrochanteric fracture, unspecified', cat: 'Traumatologia', validDP: true },
-  { codi: 'S72.40', desc: 'Fractura de la diàfisi femoral, no especificada', descEn: 'Fracture of shaft of femur', cat: 'Traumatologia', validDP: true },
-  { codi: 'M84.452', desc: 'Fractura patològica de fèmur esquerre, no classificada', descEn: 'Pathological fracture, left femur', cat: 'Traumatologia', validDP: true },
-  { codi: 'T93.2', desc: 'Seqüeles de fractura de fèmur', descEn: 'Sequelae of fracture of femur', cat: 'Traumatologia', validDP: false },
+  { codi: 'S72.109A', desc: 'Fractura de trocànter no especificada de fèmur, contacte inicial per fractura tancada', descEn: 'Unspecified trochanteric fracture of unspecified femur, initial encounter for closed fracture', cat: 'Traumatologia', validDP: true },
+  { codi: 'S72.309A', desc: 'Fractura no especificada de diàfisi de fèmur, contacte inicial per fractura tancada', descEn: 'Unspecified fracture of shaft of unspecified femur, initial encounter for closed fracture', cat: 'Traumatologia', validDP: true },
+  { codi: 'M84.452A', desc: 'Fractura patològica, fèmur esquerre, contacte inicial per fractura', descEn: 'Pathological fracture, left femur, initial encounter for fracture', cat: 'Traumatologia', validDP: true },
+  { codi: 'S72.002B', desc: 'Fractura de coll de fèmur esquerre, contacte inicial per fractura oberta tipus I, II o NEOM', descEn: 'Fracture of neck of left femur, initial encounter for open fracture type I or II', cat: 'Traumatologia', validDP: false },
 
   // Cas 2 - Pneumologia (Pneumònia bacteriana J15.9)
   { codi: 'J18.9', desc: 'Pneumònia no especificada (organisme no especificat)', descEn: 'Pneumonia, unspecified organism', cat: 'Respiratori', validDP: true },
   { codi: 'J15.8', desc: 'Pneumònia bacteriana deguda a altres bacteris especificats', descEn: 'Bacterial pneumonia due to other specified bacteria', cat: 'Respiratori', validDP: true },
   { codi: 'J44.0', desc: 'MPOC amb infecció aguda del tracte respiratori inferior', descEn: 'COPD with acute lower respiratory infection', cat: 'Respiratori', validDP: true },
-  { codi: 'J10.0', desc: 'Influenza amb pneumònia, virus de la grip identificat', descEn: 'Influenza with pneumonia, influenza virus identified', cat: 'Respiratori', validDP: true },
-  { codi: 'R05', desc: 'Tos', descEn: 'Cough', cat: 'Respiratori', validDP: false },
+  { codi: 'J10.01', desc: 'Gripe amb pneumònia deguda al mateix tipus de virus identificat', descEn: 'Influenza with pneumonia due to identified influenza virus, same type', cat: 'Respiratori', validDP: true },
+  { codi: 'R05.9', desc: 'Tos, no especificada', descEn: 'Cough, unspecified', cat: 'Respiratori', validDP: false },
   { codi: 'R50.9', desc: 'Febre, no especificada', descEn: 'Fever, unspecified', cat: 'Respiratori', validDP: false },
 
   // Cas 3 - Neurologia (ICTUS isquèmic I63.9)
-  { codi: 'I64', desc: 'Accident vascular cerebral, no especificat com hemorràgic o isquèmic', descEn: 'Stroke, not specified as hemorrhage or infarction', cat: 'Neurologia', validDP: true },
-  { codi: 'I63.8', desc: 'Altres infarts cerebrals (causes especificades)', descEn: 'Other cerebral infarction', cat: 'Neurologia', validDP: true },
+  { codi: 'I67.9', desc: 'Malaltia cerebrovascular, no especificada', descEn: 'Cerebrovascular disease, unspecified', cat: 'Neurologia', validDP: true },
+  { codi: 'I63.89', desc: 'Altres infarts cerebrals (causes especificades)', descEn: 'Other cerebral infarction', cat: 'Neurologia', validDP: true },
   { codi: 'G45.9', desc: 'Atac isquèmic transitori, no especificat', descEn: 'Transient cerebral ischemic attack, unspecified', cat: 'Neurologia', validDP: true },
   { codi: 'I61.9', desc: 'Hemorràgia intracerebral, no especificada', descEn: 'Nontraumatic intracerebral hemorrhage, unspecified', cat: 'Neurologia', validDP: true },
   { codi: 'R20.0', desc: 'Anestèsia cutània (pèrdua de sensibilitat)', descEn: 'Anesthesia of skin', cat: 'Neurologia', validDP: false },
 ];
 
 export const NOISE_PROCEDIMENT_CODES = [
-  { codi: '0SG00J9', desc: 'Fusió de la columna lumbar, via oberta, amb substitució intercorpori', descEn: 'Lumbar spinal fusion, open, interbody fusion device', cat: 'Procediment Ortopèdic', validDP: false },
+  { codi: '0SG00AJ', desc: 'Fusió de la columna lumbar, via oberta, amb dispositiu de fusió intersomàtic (abordatge posterior, columna anterior)', descEn: 'Lumbar spinal fusion, interbody fusion device, posterior approach, anterior column, open approach', cat: 'Procediment Ortopèdic', validDP: false },
   { codi: '0SRE0J9', desc: 'Reparació de l\'articulació de la cadera esquerra, obert', descEn: 'Repair of left hip joint, open approach', cat: 'Procediment Ortopèdic', validDP: false },
   { codi: '0SRE0JA', desc: 'Reparació de l\'articulació de la cadera dreta, obert', descEn: 'Repair of right hip joint, open approach', cat: 'Procediment Ortopèdic', validDP: false },
-  { codi: '0QSF0JZ', desc: 'Reemplaçament del tendó d\'Aquil·les dret', descEn: 'Replacement of right Achilles tendon', cat: 'Procediment Ortopèdic', validDP: false },
+  { codi: '0LRS0JZ', desc: 'Substitució del tendó del turmell dret amb substitut sintètic, abordatge obert', descEn: 'Replacement of right ankle tendon, synthetic substitute, open approach', cat: 'Procediment Ortopèdic', validDP: false },
 ];
 
 // ═══ GENERADORS CMBD-HA 2026 ═══

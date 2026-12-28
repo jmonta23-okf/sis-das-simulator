@@ -65,13 +65,13 @@ export const CIM10Searcher: React.FC<CIM10SearcherProps> = ({ onSelectCode, acti
     // Mapa de jerarquies precises (per a codis coneguts)
     const blockMap: Record<string, string> = {
       'J15.9': 'J09-J18 Grip i pneumònia -> J15 Pneumònia bacteriana',
-      'I50.2': 'I30-I52 Altres formes de cardiopatia -> I50 Insuficiència cardíaca -> I50.2 Insuficiència sistòlica congestiva',
-      'K35.9': 'K35-K38 Malalties de l\'apèndix -> K35 Apendicitis aguda',
+      'I50.20': 'I30-I52 Altres formes de cardiopatia -> I50 Insuficiència cardíaca -> I50.20 Insuficiència sistòlica congestiva, no especificada',
+      'K35.80': 'K35-K38 Malalties de l\'apèndix -> K35 Apendicitis aguda -> K35.80 No especificada',
       'S72.00': 'S70-S79 Traumatismes del maluc i de la cuixa -> S72 Fractura de fèmur -> S72.00 Fractura de coll de fèmur NEOM',
       'S72.002A': 'S70-S79 Traumatismes del maluc i de la cuixa -> S72 Fractura de fèmur -> S72.00 Coll NEOM -> S72.002 Coll esquerre -> S72.002A Contacte inicial fractura tancada',
       'C34.90': 'C30-C39 Neoplàsies malignes dels òrgans respiratoris -> C34 Neoplàsia de bronquis o pulmó',
       'I63.9': 'I60-I69 Malalties cerebrovasculars -> I63 Infart cerebral',
-      'O82.0': 'O80-O82 Part -> O82 Part per cesària',
+      'O82': 'O80-O82 Part -> O82 Admissió per part per cesària sense indicació',
       'E11.9': 'E08-E13 Diabetis mellitus -> E11 Diabetis mellitus tipus 2',
       'N39.0': 'N30-N39 Altres malalties de l\'aparell urinari -> N39 Altres trastorns de l\'aparell urinari',
       'M17.9': 'M15-M19 Artrosi -> M17 Gonartrosi (artrosi de genoll)',
@@ -82,7 +82,7 @@ export const CIM10Searcher: React.FC<CIM10SearcherProps> = ({ onSelectCode, acti
       'N17.9': 'N17-N19 Insuficiència renal -> N17 Insuficiència renal aguda',
       'G40.909': 'G40-G47 Trastorns episòdics i paroxístics -> G40 Epilèpsia',
       'L03.90': 'L00-L08 Infeccions de la pell -> L03 Cel·lulitis',
-      'Z38.00': 'Z30-Z39 Persones en contacte amb serveis -> Z38 Nounats vius',
+      'Z38.00': 'Z30-Z39 Persones en contacte amb serveis -> Z38 Nounats vius (prohibit com a DP al SNS · Fals Amic #1)',
       // Procediments
       '0SRB0J9': '0 Mèdic-Quirúrgica -> 0SR Substitució Articulacions Inf. -> 0SRB Cadera esquerra -> 0SRB0J9 Substitut sintètic cementat',
       '0SRB0JA': '0 Mèdic-Quirúrgica -> 0SR Substitució Articulacions Inf. -> 0SRB Cadera esquerra -> 0SRB0JA Substitut sintètic NO cementat (trampa: qualificador)',

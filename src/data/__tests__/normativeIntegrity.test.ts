@@ -113,7 +113,7 @@ describe('Trap Cases — coherència normativa', () => {
   it('#13 (Z-codi): l\'impacte GRD no dona el GRD 999 com a resposta correcta', () => {
     const c = tc(13);
     expect(c.codiCorrecteDP).toBe('J45.909');
-    expect(c.codiAssignatDP).toBe('Z52.0');
+    expect(c.codiAssignatDP).toBe('Z52.000');
     expect(c.impacteGRD).not.toContain('999');
     expect(c.impacteGRD).toContain('202');
   });
@@ -232,24 +232,24 @@ describe('Versió unificada dels documents', () => {
     'docs/WHITE_PAPER.md',
   ];
 
-  it('package.json i package-lock.json coincideixen en la versió 1.2.0', () => {
+  it('package.json i package-lock.json coincideixen en la versió 1.2.1', () => {
     const lock = JSON.parse(readFileSync(join(ROOT, 'package-lock.json'), 'utf-8')) as {
       version: string;
       packages: Record<string, { version?: string }>;
     };
-    expect(pkg.version).toBe('1.2.0');
-    expect(lock.version).toBe('1.2.0');
-    expect(lock.packages['']?.version).toBe('1.2.0');
+    expect(pkg.version).toBe('1.2.1');
+    expect(lock.version).toBe('1.2.1');
+    expect(lock.packages['']?.version).toBe('1.2.1');
   });
 
-  it('tots els documents amb capçalera declaren 1.2.0 (desembre 2026)', () => {
+  it('tots els documents amb capçalera declaren 1.2.1 (desembre 2026)', () => {
     for (const fitxer of DOCS_AMB_CAPÇALERA) {
       const contingut = readFileSync(join(ROOT, fitxer), 'utf-8');
-      expect(contingut, fitxer).toContain('**Versió:** 1.2.0 (desembre 2026)');
+      expect(contingut, fitxer).toContain('**Versió:** 1.2.1 (desembre 2026)');
     }
     const prd = readFileSync(join(ROOT, 'docs', 'PRD.md'), 'utf-8');
-    expect(prd).toContain('**Versió PRD:** 1.2.0 (desembre 2026)');
-    expect(prd).toContain('**Versió Producte:** v1.2.0 (desembre 2026)');
+    expect(prd).toContain('**Versió PRD:** 1.2.1 (desembre 2026)');
+    expect(prd).toContain('**Versió Producte:** v1.2.1 (desembre 2026)');
   });
 
   it('no queden etiquetes antigues de versió (1.1 / 1.2 de juny)', () => {
@@ -266,7 +266,7 @@ describe('Versió unificada dels documents', () => {
   });
 
   it("L'aplicació i la presentació mostren la mateixa versió", () => {
-    expect(readFileSync(join(ROOT, 'src', 'App.tsx'), 'utf-8')).toContain('V1.2.0');
-    expect(readFileSync(join(ROOT, 'presentacio-sisdas.html'), 'utf-8')).toContain('V1.2.0');
+    expect(readFileSync(join(ROOT, 'src', 'App.tsx'), 'utf-8')).toContain('V1.2.1');
+    expect(readFileSync(join(ROOT, 'presentacio-sisdas.html'), 'utf-8')).toContain('V1.2.1');
   });
 });

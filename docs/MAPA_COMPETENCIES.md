@@ -40,5 +40,5 @@ Aquest mapa relaciona cadascun dels mòduls integrats a l'aplicació **Hospital 
 
 ## 📄 Llicència
 
-Aquest mapa de competències i la documentació associada es distribueixen sota la llicència **CC BY-NC-SA 4.0**.
+Aquest mapa de competències i la documentació associada es distribueixen sota la llicència **CC BY-SA 4.0**.
 - **Autor**: Josep Montañà Piqué

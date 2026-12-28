@@ -94,7 +94,9 @@ const GRD_TABLE: { prefix: string; grd: GRDInfo }[] = [
   { prefix: 'O00', grd: { codi: '378', descripcio: 'Embaràs ectòpic', pes: 0.8745, estadaMitjana: 2.5, costEstandard: 2798, tipologia: 'Quirúrgic', mdc: 13, mdcDesc: 'Embaràs i Part' } },
 
   // ═══ NASCUTS (MDC 15) ═══
-  { prefix: 'Z38', grd: { codi: '795', descripcio: 'Nounat sa', pes: 0.2345, estadaMitjana: 2.1, costEstandard: 750, tipologia: 'Alt', mdc: 15, mdcDesc: 'Nounats' } },
+  // ⚠️ Fals Amic #1 (Protocol V2.1): Z38 no s'assigna com a DP al SNS espanyol
+  //    (bressols ≠ llits; nounat sa sense CMBD; si emmalalteix, P05-P96; si sospita descartada, Z05.-).
+  { prefix: 'Z38', grd: { codi: '795', descripcio: 'Nounat sa (NO vàlid com a DP al SNS)', pes: 0.2345, estadaMitjana: 2.1, costEstandard: 750, tipologia: 'Alt', mdc: 15, mdcDesc: 'Nounats' } },
   { prefix: 'P07', grd: { codi: '791', descripcio: 'Prematuritat', pes: 2.4567, estadaMitjana: 15.2, costEstandard: 7861, tipologia: 'Alt', mdc: 15, mdcDesc: 'Nounats' } },
 
   // ═══ ONCOLOGIA (MDC 17) ═══

@@ -4,9 +4,9 @@
 
 **Projecte:** SIS-DAS Simulator · Hospital Blanxart  
 **Autor:** Josep Montañà Piqué  
-**Llicència:** GPL-3.0 (Programari) / CC BY-NC-SA 4.0 (Continguts)  
-**Versió PRD:** 1.2.0 (desembre 2026)  
-**Versió Producte:** v1.2.0 (desembre 2026) · 13 àrees funcionals
+**Llicència:** GPL-3.0 (Programari) / CC BY-SA 4.0 (Continguts)  
+**Versió PRD:** 1.2.1 (desembre 2026)  
+**Versió Producte:** v1.2.1 (desembre 2026) · 13 àrees funcionals
 
 ---
 
@@ -360,6 +360,9 @@ No cal servidor: el mode docent s'activa via `?teacher=true` a la URL + un click
 
 ### Normativa de Referència
 
+- **LO 3/2022**, de 31 de març — ordenació i integració de la Formació Professional (marc general vigent)
+- **RD 659/2023**, de 18 de juliol — desplegament de l'ordenació del Sistema de Formació Professional
+- **Ordre EDU/10/2020**, de 31 de gener — currículum del CFGS de Documentació i Administració Sanitàries
 - **RD 768/2014**, de 12 de setembre — títols de Formació Professional del sistema educatiu (CFGS DAS); modificat pel **RD 500/2024** (mòduls 1665 i 1708)
 - **LOE 2006** (modificada per LOMLOE) — marc general del currículum
 - **RD 69/2015** — Registre d'Alta Complexitat i RAE-CMBD (conjunt mínim bàsic de dades)
@@ -371,6 +374,7 @@ No cal servidor: el mode docent s'activa via `?teacher=true` a la URL + un click
 - **RD 605/2003** — homogeneïtat de la informació sobre llistes d'espera al SNS (no fixa el termini de garantia català)
 - **LO 5/2000** — responsabilitat penal dels menors (procedència en centres penitenciaris d'adults)
 - **RGPD 2016/679** — Reglament General de Protecció de Dades
+- **SAD-TRANSVERSAL-PROTO-02** (V2.1-Segellada) — Protocol d'Auditoria i Codificació Clínica CIE-10-ES (node OKF del graf SAD-GRAF); node del simulador: **SAD-SIM-01**
 
 ---
 
