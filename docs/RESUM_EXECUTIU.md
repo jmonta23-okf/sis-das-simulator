@@ -2,7 +2,7 @@
 ### Estat d'Implementació de les Funcionalitats i Full de Ruta
 **Autor:** Josep Montañà Piqué  
 **Llicència:** GPL-3.0 (Programari) / CC BY-SA 4.0 (Documentació)  
-**Versió:** 1.2.1 (desembre 2026)
+**Versió:** 1.2.2 (desembre 2026)
 
 ---
 

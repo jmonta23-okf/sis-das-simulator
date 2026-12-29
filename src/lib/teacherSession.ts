@@ -16,6 +16,12 @@ export function getTeacherPin(): string {
   return fromEnv && fromEnv.trim().length > 0 ? fromEnv.trim() : TEACHER_PIN_FALLBACK;
 }
 
+/** Cert si `VITE_TEACHER_PIN` està definit a l'entorn del build. */
+export function isTeacherPinConfigured(): boolean {
+  const fromEnv = (import.meta.env as Record<string, string | undefined>).VITE_TEACHER_PIN;
+  return Boolean(fromEnv && fromEnv.trim().length > 0);
+}
+
 export function isTeacherSessionActive(): boolean {
   try {
     return globalThis.sessionStorage?.getItem(TEACHER_SESSION_KEY) === '1';

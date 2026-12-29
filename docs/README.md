@@ -1,6 +1,6 @@
 # 🏥 SIS-DAS Simulator · Hospital Blanxart
 ### Sistema d'Informació Sanitari Educatiu per a estudiants del CFGS Documentació i Administració Sanitàries
-**Versió:** 1.2.1 (desembre 2026)
+**Versió:** 1.2.2 (desembre 2026)
 
 Aplicació web per a l'aprenentatge pràctic dels estudiants de **2n curs del CFGS Documentació i Administració Sanitàries (DAS)** a Catalunya. Funciona **localment (offline-first)** amb dades 100 % sintètiques.
 
@@ -55,7 +55,7 @@ npm run build         # dist/ + dist/sw.js autogenerat
 | 5 | **💰 Facturació** | MP1523 | 25 tarifes CatSalut (750–7.861 €), règims d'assegurança, garanties d'espera (45/90/180/365 dies), derivacions PROA/CSMA/SEM |
 | 6 | **💬 Atenció al Pacient** | MP1521 | 150 queixes, enquestes PLIR, validador Lectura Fàcil (Flesch-Kincaid) |
 | 7 | **🔒 RGPD** | Transversal | Anonimitzador, logs d'auditoria, NDA, pànic RGPD en 2 passos |
-| 8 | **🎓 Acadèmia** | MP1524 | 30 missions, 20 assoliments, portfolio imprimible (PDF via navegador) + export JSON anonimitzat |
+| 8 | **🎓 Acadèmia** | MP1524 | 30 missions, 20 assoliments, portfolio imprimible (PDF via navegador) + export JSON pseudonimitzat (codi/àlies) |
 | 9 | **🏢 Rol Actiu** | Transversal | **9 rols** amb visibilitat de mòduls, autorització de documents i requisits de missió |
 | 10 | **👨‍🏫 Teacher Dashboard** | — | Accés amb PIN (`?teacher=true` o 5 clics al logo), càrrega de JSON validats, deduplicació, mapa de calor, termòmetre, CSV agregat, reflexions |
 | 11 | **♻️ Sostenibilitat** | MP1708 | Pestanya verda al BI: fulls estalviats, arbres i CO₂ a partir de les digitalitzacions |

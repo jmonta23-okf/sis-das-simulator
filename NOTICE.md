@@ -8,7 +8,15 @@
 
 ## 1. Declaració transparent d'ús d'IA (art. 50 RIA)
 
-> **Reglament (UE) 2024/1689 d'Intel·ligència Artificial (RIA / AI Act), article 50** — obligacions de transparència per a sistemes d'IA. La data d'aplicació general dels articles 6–51 és el **2 d'agost de 2026**.
+> **Reglament (UE) 2024/1689 d'Intel·ligència Artificial (RIA / AI Act)** — obligacions de transparència per a sistemes d'IA (art. 50) i calendari d'aplicació establert amb el **Reglament (UE) 2026/1744** (*Digital Omnibus on AI*):
+>
+> - **Art. 5 (pràctiques prohibides) i art. 4 (alfabetització en IA) en la seva redacció inicial: 2 de febrer de 2025.** El **Reglament (UE) 2026/1744** en fixa la redacció aplicable des del **27 de juliol de 2026** (art. 4, alfabetització en IA).
+> - **Art. 50 (obligacions de transparència): 2 d'agost de 2026.**
+> - **2 de desembre de 2026:** entren en vigor les **noves pràctiques prohibides de l'art. 5(1)(ba)–(bb)** i finalitza la pròrroga de l'**art. 111(4)** pel que fa al **marcatge de l'art. 50.2**.
+> - **Annex III (sistemes d'IA d'alt risc, inclosa l'educació): 2 de desembre de 2027.**
+> - **Annex I (sistemes d'IA d'alt risc integrats en productes): 2 d'agost de 2028.**
+>
+> Aquesta aplicació no incorpora cap sistema d'IA en temps d'execució, per tant no hi concorre cap d'aquestes obligacions; es documenta per transparència.
 
 ### 1.1 Què passa en temps d'execució
 
@@ -45,27 +53,31 @@ Tota la casuística (codis CIM-10-ES, GRD, tarifes, garanties, casos, pacients, 
 
 ---
 
-## 2. Protecció de dades personals (RGPD / LOPDGDD) i SAGA
+## 2. Protecció de dades personals (RGPD / LOPDGDD), SAGA i *Orientacions IA 2026*
 
-El simulador tracta únicament **dades fictícies** generades proceduralment. Cap persona real no és identificada ni identificable. Mesures tècniques incorporades:
+El simulador tracta dades **sintètiques** de pacients ficticis i, pel que fa a l'alumnat, únicament **dades pseudonimitzades** (codi/àlies) que es queden al navegador. Mesures tècniques incorporades:
 
 | Mesura | Implementació |
 |:-------|:--------------|
 | **Cap sortida de dades** | Tot en IndexedDB / memòria; el servidor opcional `scripts/optional/server_upload.py` escolta a `127.0.0.1` per defecte i requereix opt-in explícit per a xarxa d'aula. |
-| **Pànic RGPD en 2 passos** | Diàleg accessible (no `window.confirm`) que esborra IndexedDB, `localStorage`, `sessionStorage` (sessió docent inclosa) i les cachés del Service Worker; la confirmació exigeix escriure `ESBORRAR`. |
-| **Exportació anonimitzada per defecte** | El portfolio surt només amb `studentId` (codi/àlies) i **omet el camp `alumne`**; l'anonimització es pot desactivar expressament. |
-| **Identificació de l'alumnat** | El camp d'accés demana «codi o àlies d'alumne (no escriguis nom i cognoms ni DNI)» i rebutja DNI/NIE i espais. |
-| **Prohibició de pujar JSONs d'alumnes a IA externa** | Avís permanent a la zona d'importació del Teacher Dashboard: *«Dades sensibles: no pugeu JSONs identificables d'alumnes a eines d'IA externes; processeu-los sempre localment»* (`[OIA-03]` / `[OIA-37]`). |
+| **Pànic RGPD en 2 passos** | Diàleg accessible (no `window.confirm`) amb confirmació escrivint `ESBORRAR`. **Alumne:** esborra només les dades del codi actiu (la seva reflexió, l'àlies desat i els seus registres d'auditoria), sense tocar les dades d'altres alumnes, la sessió docent ni la caché app-shell del Service Worker. **Docent (només des del Teacher Dashboard, protegit pel PIN):** esborrat total del navegador (IndexedDB, `localStorage`, `sessionStorage` i dades d'usuari en caché), preservant igualment la caché app-shell `sis-das-*` per mantenir el funcionament offline. |
+| **Exportació pseudonimitzada per defecte** | El portfolio surt només amb `studentId` (codi/àlies) i **omet el camp `alumne`**; la pseudonimització es pot desactivar expressament. El CSV agregat de classe neutralitza fórmules (CSV injection) i no mostra cap percentatge inventat quan no hi ha dades. |
+| **Identificació de l'alumnat** | El camp d'accés demana «codi o àlies d'alumne (no escriguis nom i cognoms ni DNI)» i rebutja DNI/NIE (amb `-` o `_`), noms amb punts o espais i accents. |
+| **Prohibició de pujar JSONs d'alumnes a IA externa** | Avís permanent a la zona d'importació del Teacher Dashboard: *«Dades sensibles: no pugis JSONs identificables d'alumnes a eines d'IA externes; processa'ls sempre localment»* (`[OIA-03]` / `[OIA-37]`). |
 | **Sostenibilitat offline-first** | El funcionament local i l'estalvi de transferència/impressió són part del disseny (`[OIA-09]`). |
-| **Sessions docents** | `sessionStorage` (caduca en tancar la pestanya) i botó «Tancar sessió docent». |
+| **Sessions docents** | `sessionStorage` (caduca en tancar la pestanya) i botó «Tancar sessió docent»; les sessions importades també es desen a `sessionStorage` (sobreviuen a un F5). El PIN és un bloqueig d'UX, no seguretat, i es mostra un avís si `VITE_TEACHER_PIN` no està definit. |
 | **Auditoria** | `auditLogs` locals amb accions CRUD/EXPORT/ANONYMIZE i IPs simulades. |
+
+**Referència oficial:** *Generalitat de Catalunya. Departament d'Educació i Formació Professional (2026, setembre). Orientacions per a l'ús de la intel·ligència artificial als centres educatius. CC BY 4.0.*
+
+Aquesta aplicació s'alinea amb aquestes orientacions: cap decisió avaluativa automatitzada, revisió humana obligatòria i transparència sobre l'ús d'IA en el desenvolupament.
 
 ---
 
-## 3. Propietat intel·lectual i dret de cita (art. 32 TRLPI)
+## 3. Propietat intel·lectual, normativa i dret de cita (art. 13 i art. 32 TRLPI)
 
-- El text de la normativa sanitària citada (Llei 21/2000, Llei 41/2002, LO 5/2000, RD 768/2014, RD 500/2024, RD 69/2015, Decret 354/2002, Ordre SLT/102/2015, RD 605/2003, manuals CMBD-HA, etc.) és **domini públic normatiu** o citació formativa de fonts oficials.
-- Les cites literals breus dels manuals CIE-10-ES / CMBD es fan a títol de **cita docent** emparada per l'**article 32 TRLPI** (dret de cita), amb finalitat il·lustrativa i docent, indicant la font.
+- **Art. 13 TRLPI (exclusió de protecció):** les **disposicions legals o reglamentàries** i els seus actes, acords, deliberacions i resolucions oficials **no són objecte de propietat intel·lectual**. El text de la normativa citada (RGPD, LOPDGDD, LO 3/2022, RD 659/2023, Llei 21/2000, Llei 41/2002, LO 5/2000, RD 768/2014, RD 500/2024, RD 69/2015, Decret 354/2002, Ordre SLT/102/2015, RD 605/2003, manuals CMBD-HA, etc.) es cita per aquesta via, com a dret vigent.
+- **Art. 32 TRLPI (cita i il·lustració docent):** per a la resta d'obres divulgades (manuals CIE-10-ES / CMBD, guies, articles), les cites literals breus es fan a títol de **cita docent** amb finalitat il·lustrativa o docent, indicant la font i l'autoria — que se citen per a il·lustració, no com a apropiació.
 - La resta de continguts didàctics, escenaris, textos i dades sintètiques són originals de l'autor, sota CC BY-SA 4.0.
 
 ---

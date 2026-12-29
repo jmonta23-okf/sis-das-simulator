@@ -161,10 +161,10 @@ export const TeacherUploader: React.FC<UploaderProps> = ({ onStudentsLoaded }) =
   return (
     <div className="bg-white border border-slate-200 rounded-lg shadow-sm">
       {/* Avís RGPD permanent a la zona d'importació */}
-      <div className="flex items-start gap-2 bg-amber-50 border-b border-amber-200 text-amber-900 px-3 py-2 rounded-t-lg text-[11px] font-semibold">
+      <div className="flex items-start gap-2 bg-amber-50 border-b border-amber-200 text-amber-900 px-3 py-2 rounded-t-lg text-xs font-semibold">
         <ShieldAlert size={14} className="text-amber-600 shrink-0 mt-0.5" />
         <span>
-          Dades sensibles: no pugeu JSONs identificables d&apos;alumnes a eines d&apos;IA externes; processeu-los sempre
+          Dades sensibles: no pugis JSONs identificables d&apos;alumnes a eines d&apos;IA externes; processa&apos;ls sempre
           localment.
         </span>
       </div>
@@ -180,14 +180,14 @@ export const TeacherUploader: React.FC<UploaderProps> = ({ onStudentsLoaded }) =
             key={m.id}
             onClick={() => setMode(m.id)}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-bold transition-all ${
-              mode === m.id ? 'bg-white text-blanxart-blue-600 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+              mode === m.id ? 'bg-white text-blanxart-blue-600 shadow-sm' : 'text-slate-600 hover:text-slate-800'
             }`}
           >
             {m.icon}
             {m.label}
           </button>
         ))}
-        <div className="flex-1 text-right text-[10px] text-slate-400 self-center pr-2 font-semibold">
+        <div className="flex-1 text-right text-xs text-slate-600 self-center pr-2 font-semibold">
           {files.length} fitxers processats
         </div>
       </div>
@@ -210,11 +210,11 @@ export const TeacherUploader: React.FC<UploaderProps> = ({ onStudentsLoaded }) =
                   : 'border-slate-300 hover:border-blanxart-blue-400 hover:bg-slate-50'
               }`}
             >
-              <Upload size={32} className="mx-auto text-slate-400 mb-2" />
+              <Upload size={32} className="mx-auto text-slate-600 mb-2" />
               <p className="text-xs font-bold text-slate-600">
                 Arrossega els fitxers JSON aquí o fes clic per seleccionar
               </p>
-              <p className="text-[10px] text-slate-400 mt-1">
+              <p className="text-xs text-slate-600 mt-1">
                 Selecciona múltiples fitxers de cop (Ctrl+clic / Cmd+clic). Cada fitxer es valida amb esquema.
               </p>
               <input
@@ -230,14 +230,14 @@ export const TeacherUploader: React.FC<UploaderProps> = ({ onStudentsLoaded }) =
             {files.length > 0 && (
               <div className="max-h-48 overflow-y-auto space-y-1 border border-slate-100 rounded p-2">
                 {files.map((f) => (
-                  <div key={f.name} className="flex items-start justify-between gap-2 text-[11px] px-2 py-1 rounded hover:bg-slate-50">
+                  <div key={f.name} className="flex items-start justify-between gap-2 text-xs px-2 py-1 rounded hover:bg-slate-50">
                     <span className="font-mono text-slate-700 truncate max-w-[220px]" title={f.name}>
                       {f.name}
                     </span>
                     {f.status === 'loading' && <RefreshCw size={12} className="animate-spin text-amber-500 shrink-0" />}
                     {f.status === 'ok' && <CheckCircle2 size={12} className="text-emerald-500 shrink-0" />}
                     {f.status === 'error' && (
-                      <span className="text-red-600 text-[10px] text-right" title={f.error}>
+                      <span className="text-red-600 text-xs text-right" title={f.error}>
                         {f.error && f.error.length > MAX_ERROR_LENGTH
                           ? `${f.error.slice(0, MAX_ERROR_LENGTH)}…`
                           : f.error}
@@ -255,10 +255,10 @@ export const TeacherUploader: React.FC<UploaderProps> = ({ onStudentsLoaded }) =
           <div className="space-y-3">
             <div className="bg-slate-50 border border-slate-200 rounded p-3 text-xs text-slate-700 font-medium">
               Recepció per xarxa local. Executa el servidor al teu ordinador (només loopback per defecte):
-              <code className="block mt-1 bg-slate-100 px-2 py-1 rounded text-[10px] font-mono">
+              <code className="block mt-1 bg-slate-100 px-2 py-1 rounded text-xs font-mono">
                 python3 scripts/optional/server_upload.py
               </code>
-              <span className="block mt-1 text-[10px] text-slate-500">
+              <span className="block mt-1 text-xs text-slate-600">
                 Els JSONs rebuts es validen amb zod en arribar i es dedupliquen per codi d&apos;alumne.
               </span>
             </div>
@@ -299,14 +299,14 @@ export const TeacherUploader: React.FC<UploaderProps> = ({ onStudentsLoaded }) =
                 {serverFiles.length > 0 && (
                   <div className="max-h-32 overflow-y-auto border border-slate-100 rounded p-2">
                     {serverFiles.map((f) => (
-                      <div key={f} className="text-[11px] font-mono text-slate-600 py-0.5">
+                      <div key={f} className="text-xs font-mono text-slate-600 py-0.5">
                         {f}
                       </div>
                     ))}
                   </div>
                 )}
                 {serverErrors.length > 0 && (
-                  <div className="text-[10px] text-red-600 space-y-0.5">
+                  <div className="text-xs text-red-600 space-y-0.5">
                     {serverErrors.slice(-3).map((e, i) => (
                       <div key={i}>{e}</div>
                     ))}
@@ -320,7 +320,7 @@ export const TeacherUploader: React.FC<UploaderProps> = ({ onStudentsLoaded }) =
         {/* ─── MÈTODE 3: MANUAL ─── */}
         {mode === 'manual' && (
           <div className="space-y-3">
-            <p className="text-xs text-slate-500">Enganxa el contingut JSON d&apos;un alumne individualment:</p>
+            <p className="text-xs text-slate-600">Enganxa el contingut JSON d&apos;un alumne individualment:</p>
             <textarea
               value={manualJson}
               onChange={(e) => {
@@ -330,10 +330,10 @@ export const TeacherUploader: React.FC<UploaderProps> = ({ onStudentsLoaded }) =
               placeholder='{"schemaVersion":1,"studentId":"DAS01","xp":250,"competencies":{...}}'
               rows={5}
               aria-label="JSON d'alumne"
-              className="w-full text-[10px] font-mono p-2 border border-slate-300 rounded focus:ring-blanxart-blue-500 resize-none"
+              className="w-full text-xs font-mono p-2 border border-slate-300 rounded focus:ring-blanxart-blue-500 resize-none"
             />
             {manualError.length > 0 && (
-              <ul role="alert" className="text-[10px] text-red-600 space-y-0.5 list-disc pl-4">
+              <ul role="alert" className="text-xs text-red-600 space-y-0.5 list-disc pl-4">
                 {manualError.map((e, i) => (
                   <li key={i}>{e}</li>
                 ))}

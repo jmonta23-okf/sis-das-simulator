@@ -5,8 +5,8 @@
 **Projecte:** SIS-DAS Simulator · Hospital Blanxart  
 **Autor:** Josep Montañà Piqué  
 **Llicència:** GPL-3.0 (Programari) / CC BY-SA 4.0 (Continguts)  
-**Versió PRD:** 1.2.1 (desembre 2026)  
-**Versió Producte:** v1.2.1 (desembre 2026) · 13 àrees funcionals
+**Versió PRD:** 1.2.2 (desembre 2026)  
+**Versió Producte:** v1.2.2 (desembre 2026) · 13 àrees funcionals
 
 ---
 

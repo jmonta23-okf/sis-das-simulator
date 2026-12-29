@@ -4,13 +4,14 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useAppStore } from '../../shared/store/useAppStore';
 import { generateStudentExport, downloadJSON } from '../../shared/services/exportService';
 import { sanitizeStudentId, REFLECTION_MAX } from '../../lib/exportSchema';
+import { studentReflectionKey } from '../../lib/studentKeys';
 import { Trophy, Award, BookOpen, CheckCircle, Lock, Play, Sparkles, HelpCircle, Printer, Download } from 'lucide-react';
 
 // ─── Reflexió metacognitiva: persistida per codi d'alumne (sense dades personals) ───
 const readReflection = (code: string): string => {
   if (!code) return '';
   try {
-    return (localStorage.getItem(`sis_das_reflection_${code}`) ?? '').slice(0, REFLECTION_MAX);
+    return (localStorage.getItem(studentReflectionKey(code)) ?? '').slice(0, REFLECTION_MAX);
   } catch {
     return '';
   }
@@ -19,8 +20,9 @@ const readReflection = (code: string): string => {
 const writeReflection = (code: string, value: string): void => {
   if (!code) return;
   try {
-    if (value.trim()) localStorage.setItem(`sis_das_reflection_${code}`, value.slice(0, REFLECTION_MAX));
-    else localStorage.removeItem(`sis_das_reflection_${code}`);
+    const key = studentReflectionKey(code);
+    if (value.trim()) localStorage.setItem(key, value.slice(0, REFLECTION_MAX));
+    else localStorage.removeItem(key);
   } catch {
     /* localStorage no disponible */
   }
@@ -33,8 +35,8 @@ export const AcademiaModule: React.FC = () => {
 
   const { activeMissionId, setActiveMissionId, currentScore, studentName } = useAppStore();
 
-  // Exportació RGPD: per defecte anonimitzada + reflexió metacognitiva per codi d'alumne
-  const [anonymized, setAnonymized] = useState(true);
+  // Exportació RGPD: per defecte pseudonimitzada (codi/àlies) + reflexió metacognitiva per codi d'alumne
+  const [pseudonymized, setPseudonymized] = useState(true);
   const studentCode = sanitizeStudentId(studentName ?? '');
   const [reflection, setReflection] = useState<string>(() => readReflection(studentCode));
   const [reflectionCode, setReflectionCode] = useState(studentCode);
@@ -110,7 +112,7 @@ export const AcademiaModule: React.FC = () => {
                   <button
                     key={diff}
                     onClick={() => setActiveDiff(diff)}
-                    className={`px-3 py-1 rounded-md text-[10px] font-bold uppercase transition-all ${
+                    className={`px-3 py-1 rounded-md text-xs font-bold uppercase transition-all ${
                       activeDiff === diff 
                         ? 'bg-white text-blanxart-blue-600 shadow-sm' 
                         : 'text-slate-600 hover:text-slate-900'
@@ -146,13 +148,13 @@ export const AcademiaModule: React.FC = () => {
                     <div>
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <span className={`text-[9px] px-1.5 py-0.2 rounded font-bold uppercase border ${tag}`}>
+                          <span className={`text-xs px-1.5 py-0.2 rounded font-bold uppercase border ${tag}`}>
                             {m.dificultat} · {m.linia.toUpperCase()}
                           </span>
                           <h5 className="font-extrabold text-slate-800 text-sm mt-1">{m.titol}</h5>
                         </div>
 
-                        <span className="text-[10px] font-bold text-slate-400">+{m.puntuacio} Pts</span>
+                        <span className="text-xs font-bold text-slate-600">+{m.puntuacio} Pts</span>
                       </div>
                       
                       <p className="text-xs text-slate-600 font-medium mt-1.5 leading-relaxed">{m.descripcio}</p>
@@ -163,7 +165,7 @@ export const AcademiaModule: React.FC = () => {
                       <div className="flex justify-between items-center gap-2">
                         <button
                           onClick={() => setOpenHintId(openHintId === m.id ? null : m.id)}
-                          className="text-slate-400 hover:text-slate-600 font-bold text-[10px] flex items-center gap-0.5"
+                          className="text-slate-600 hover:text-slate-600 font-bold text-xs flex items-center gap-0.5"
                         >
                           <HelpCircle size={12} />
                           {openHintId === m.id ? 'Tancar Pistes' : 'Pistes pedagògiques'}
@@ -175,13 +177,13 @@ export const AcademiaModule: React.FC = () => {
                               <CheckCircle size={14} /> Completada
                             </span>
                           ) : m.estat === 'bloquejada' ? (
-                            <span className="text-slate-400 font-extrabold text-xs flex items-center gap-1">
+                            <span className="text-slate-600 font-extrabold text-xs flex items-center gap-1">
                               <Lock size={14} /> Bloquejada
                             </span>
                           ) : (
                             <button
                               onClick={() => handleActivateMission(m.id)}
-                              className={`text-[10px] px-2.5 py-1 rounded font-bold transition-all flex items-center gap-0.5 ${
+                              className={`text-xs px-2.5 py-1 rounded font-bold transition-all flex items-center gap-0.5 ${
                                 activeMissionId === m.id 
                                   ? 'bg-blanxart-blue-600 text-white shadow' 
                                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200 border'
@@ -196,7 +198,7 @@ export const AcademiaModule: React.FC = () => {
 
                       {/* Render Hints dropdown */}
                       {openHintId === m.id && (
-                        <div className="bg-slate-50 border border-slate-200 rounded p-2.5 text-[11px] text-slate-600 leading-relaxed font-mono shadow-inner list-decimal pl-6">
+                        <div className="bg-slate-50 border border-slate-200 rounded p-2.5 text-xs text-slate-600 leading-relaxed font-mono shadow-inner list-decimal pl-6">
                           {m.pistes.map((p, pIdx) => (
                             <div key={pIdx}>- {p}</div>
                           ))}
@@ -227,18 +229,18 @@ export const AcademiaModule: React.FC = () => {
                   <div className={`w-12 h-12 rounded-full flex items-center justify-center border-2 ${
                     a.desbloquejat 
                       ? 'bg-blanxart-blue-100 border-blanxart-blue-300 text-blanxart-blue-700 animate-pulse' 
-                      : 'bg-slate-200 border-slate-300 text-slate-400'
+                      : 'bg-slate-200 border-slate-300 text-slate-600'
                   }`}>
                     {a.desbloquejat ? <Sparkles size={20} /> : <Lock size={20} />}
                   </div>
 
                   <div>
                     <h5 className="font-extrabold text-slate-800 text-xs">{a.titol}</h5>
-                    <p className="text-[10px] text-slate-500 font-semibold mt-1 leading-relaxed">{a.descripcio}</p>
+                    <p className="text-xs text-slate-600 font-semibold mt-1 leading-relaxed">{a.descripcio}</p>
                   </div>
 
                   {a.desbloquejat && a.dataDesbloqueig && (
-                    <span className="text-[9px] text-emerald-700 font-bold bg-emerald-50 px-1.5 rounded mt-1 border border-emerald-100">
+                    <span className="text-xs text-emerald-700 font-bold bg-emerald-50 px-1.5 rounded mt-1 border border-emerald-100">
                       Obert: {new Date(a.dataDesbloqueig).toLocaleDateString('ca-ES')}
                     </span>
                   )}
@@ -258,17 +260,17 @@ export const AcademiaModule: React.FC = () => {
             <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-4 shadow-inner text-left">
               <div className="grid grid-cols-3 gap-3 text-center">
                 <div className="bg-white border rounded p-2">
-                  <span className="text-[9px] font-bold text-slate-400 block uppercase">Puntuació Global</span>
+                  <span className="text-xs font-bold text-slate-600 block uppercase">Puntuació Global</span>
                   <span className="text-lg font-mono font-extrabold text-blanxart-blue-600">{currentScore} Pts</span>
                 </div>
 
                 <div className="bg-white border rounded p-2">
-                  <span className="text-[9px] font-bold text-slate-400 block uppercase">Missions Resoltes</span>
+                  <span className="text-xs font-bold text-slate-600 block uppercase">Missions Resoltes</span>
                   <span className="text-lg font-mono font-extrabold text-emerald-600">{completedMissionsCount} / {missions?.length || 30}</span>
                 </div>
 
                 <div className="bg-white border rounded p-2">
-                  <span className="text-[9px] font-bold text-slate-400 block uppercase">Insígnies DAS</span>
+                  <span className="text-xs font-bold text-slate-600 block uppercase">Insígnies DAS</span>
                   <span className="text-lg font-mono font-extrabold text-amber-600">{unlockedBadgesCount} / {achievements?.length || 20}</span>
                 </div>
               </div>
@@ -290,7 +292,7 @@ export const AcademiaModule: React.FC = () => {
                 </div>
                 {studentName ? (
                   <div className="text-sm border-b border-dashed pb-2 mb-2">
-                    <span className="text-[10px] uppercase font-bold text-slate-400 block">Nom de l'Estudiant</span>
+                    <span className="text-xs uppercase font-bold text-slate-600 block">Nom de l'Estudiant</span>
                     <strong className="text-blanxart-blue-800 text-base">{studentName}</strong>
                   </div>
                 ) : (
@@ -300,7 +302,7 @@ export const AcademiaModule: React.FC = () => {
                 <div><strong>Data d'Emissió:</strong> {new Date().toLocaleDateString('ca-ES')}</div>
                 <div className="pt-2 text-center font-bold">
                   {(() => {
-                    if (!missions) return <span className="text-slate-400">Carregant progrés...</span>;
+                    if (!missions) return <span className="text-slate-600">Carregant progrés...</span>;
                     
                     // Missions d'Admissions: B1, B2, B3
                     const admMissions = ['B1', 'B2', 'B3'];
@@ -329,31 +331,31 @@ export const AcademiaModule: React.FC = () => {
               </div>
 
               {/* Print-only Footer */}
-              <div className="hidden print:flex justify-between items-center border-t border-slate-300 pt-4 mt-8 text-[9px] text-slate-400 font-semibold uppercase">
+              <div className="hidden print:flex justify-between items-center border-t border-slate-300 pt-4 mt-8 text-xs text-slate-600 font-semibold uppercase">
                 <div>Document certificador d'aprenentatge · Hospital Blanxart SIS-DAS</div>
                 <div>Estudiant: {studentName}</div>
                 <div>Llicència: CC BY-SA (Programari: GPL-3.0)</div>
               </div>
 
-              {/* Exportació RGPD: anonimització per defecte + reflexió metacognitiva */}
+              {/* Exportació RGPD: pseudonimització per defecte (codi/àlies) + reflexió metacognitiva */}
               <div className="bg-white border border-slate-200 rounded p-3 space-y-3 text-left">
                 <label className="flex items-start gap-2 cursor-pointer">
                   <input
                     type="checkbox"
-                    checked={anonymized}
-                    onChange={(e) => setAnonymized(e.target.checked)}
+                    checked={pseudonymized}
+                    onChange={(e) => setPseudonymized(e.target.checked)}
                     className="mt-0.5"
                   />
-                  <span className="text-[11px] font-semibold text-slate-700">
-                    Exportar anonimitzat (només codi d'alumne)
-                    <span className="block text-[10px] text-slate-500 font-medium">
-                      Recomanat: el JSON només porta el codi/àlies ({studentCode || 'DAS01'}) i no el nom.
+                  <span className="text-xs font-semibold text-slate-700">
+                    Exportar pseudonimitzat (només codi o àlies d'alumne)
+                    <span className="block text-xs text-slate-600 font-medium">
+                      Recomanat: el JSON només porta el codi/àlies ({studentCode || 'DAS01'}) i no el nom ni cap altra dada identificativa.
                     </span>
                   </span>
                 </label>
 
                 <div>
-                  <label htmlFor="portfolio-reflection" className="block text-[10px] font-bold uppercase text-slate-400 mb-1">
+                  <label htmlFor="portfolio-reflection" className="block text-xs font-bold uppercase text-slate-600 mb-1">
                     Reflexió de procés (opcional): què has après o què has de repassar?
                   </label>
                   <textarea
@@ -367,9 +369,9 @@ export const AcademiaModule: React.FC = () => {
                     maxLength={REFLECTION_MAX}
                     rows={3}
                     placeholder="Ex.: El càlcul de GRD em costa; vull repassar la seqüenciació de diagnòstics."
-                    className="w-full text-[11px] p-2 border border-slate-300 rounded resize-y"
+                    className="w-full text-xs p-2 border border-slate-300 rounded resize-y"
                   />
-                  <p className="text-[10px] text-slate-400 mt-0.5 text-right">{reflection.length}/{REFLECTION_MAX}</p>
+                  <p className="text-xs text-slate-600 mt-0.5 text-right">{reflection.length}/{REFLECTION_MAX}</p>
                 </div>
               </div>
 
@@ -381,7 +383,7 @@ export const AcademiaModule: React.FC = () => {
                       return;
                     }
                     try {
-                      const data = await generateStudentExport(studentName, { anonymized, reflection });
+                      const data = await generateStudentExport(studentName, { anonymized: pseudonymized, reflection });
                       const filename = `${data.studentId}_${new Date().toISOString().split('T')[0]}.json`;
                       downloadJSON(data, filename);
                     } catch (e) {

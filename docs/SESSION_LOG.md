@@ -1,4 +1,4 @@
-# SESSION LOG — SIS-DAS Simulator (v1.2.1 · desembre 2026)
+# SESSION LOG — SIS-DAS Simulator (v1.2.2 · desembre 2026)
 
 Registre compacte de les sessions de treball dels Sprints 0–3. Node Linux 26.12.1; sense `git` al directori fins a la publicació a `jmonta23-okf/sis-das-simulator`.
 
@@ -54,3 +54,15 @@ Registre compacte de les sessions de treball dels Sprints 0–3. Node Linux 26.1
 - `wrangler.jsonc`, `CONTRIBUTING.md`, `.github/ISSUE_TEMPLATE/*` (3), README (demo, revisió normativa anual, `SAD-SIM-01`), NOTICE/PRD (`Ordre EDU/10/2020`, `LO 3/2022`, `RD 659/2023`, `SAD-TRANSVERSAL-PROTO-02`), AGENTS (peu Docker + regla anti-al·lucinació), llicència CC BY-SA 4.0.
 - Tests de domini nous; versió 1.2.1 a `package.json`, `package-lock.json`, `src/App.tsx`, `presentacio` i capçaleres de documents.
 - Verificació: `tsc -b` 0 · `lint` 0/0 · `npm test` verd · `build` OK (< 2 MB, `dist/sw.js` generat).
+
+## Sprint v1.2.2 — Fixos universals de seguretat, SW Cloudflare, Pànic alumne/global, CSV i RIA 2026/1744 (desembre 2026)
+
+- SW: `src/lib/swSource.ts` (`buildServiceWorkerSource`, `isPrecacheExcluded`) + `vite.config.ts`; precache amb `'/'` (0 `'/index.html'`), exclou `_headers`, `_redirects`, `wrangler.json`, `.assetsignore`, `.map` i ocults. `public/_headers` + icones PNG 192/512 (Pillow) i manifest/index.html actualitzats.
+- `PwaNotice`: sense recàrrega a la primera visita (`hadController` + `reloadRequested`).
+- `panicRgpd.ts`: cachés només `sis-das-user-data*`; `defaultPanicEnv` propaga errors; nou `executeStudentPanic()`; botó amb `useDialogA11y`; variant global només al Teacher Dashboard.
+- `exportSchema.ts`: `csvCell()` neutralitza fórmules; mitjana `—` sense dades; avisos de codi a `parseStudentExport()`. Nou `studentCode.ts`, `studentKeys.ts`, `urlSafety.ts`, `teacherSessions.ts`.
+- `TeacherDashboard`/`TeacherLogin`/`TeacherUploader`/`StudentNamePrompt`/`AcademiaModule`: persistència a sessionStorage, avisos de PIN per defecte, pseudonimització, contrast i mides de text.
+- `NOTICE.md`: RIA + Reglament (UE) 2026/1744, separació art. 13/32 TRLPI, Orientacions IA 2026, Pànic alumne/global.
+- Versió 1.2.2 a package.json, package-lock, App, presentació i capçaleres; CHANGELOG i SESSION_LOG.
+- Tests nous: `serviceWorker.test.ts`, `studentCode.test.ts`, `urlSafety.test.ts`, ampliació de `panicRgpd.test.ts` i `exportSchema.test.ts`.
+- Verificació: `tsc -b` 0 · `lint` 0/0 · `npm test` verd · `build` OK (sense avisos > 500 kB).

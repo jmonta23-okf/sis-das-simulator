@@ -64,7 +64,7 @@ No hi ha cap secret dins del repo: `.env*` és al `.gitignore`.
 
 ---
 
-## 🧩 Què hi ha realment (v1.2.1 · desembre 2026)
+## 🧩 Què hi ha realment (v1.2.2 · desembre 2026)
 
 | Àrea | Contingut verificat al codi |
 |:-----|:-----------------------------|
@@ -101,7 +101,7 @@ No hi ha cap secret dins del repo: `.env*` és al `.gitignore`.
 
 - Totes les dades viuen al navegador (**IndexedDB**); res no s'envia a cap servidor.
 - **Pànic RGPD en 2 passos**: esborra IndexedDB, `localStorage`, `sessionStorage` i les cachés del Service Worker, amb confirmació escrivint `ESBORRAR`.
-- L'exportació del portfolio és **anonimitzada per defecte** (només codi/àlies) i admet una reflexió de fins a 1.000 caràcters.
+- L'exportació del portfolio és **pseudonimitzada per defecte** (només codi/àlies) i admet una reflexió de fins a 1.000 caràcters.
 - Els JSON d'alumnes **no s'han de pujar a eines d'IA externes**; el servidor opcional `scripts/optional/server_upload.py` només escolta a `127.0.0.1` per defecte.
 
 ---

@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { useAppStore } from '../store/useAppStore';
 import { Sparkles, User, ShieldAlert } from 'lucide-react';
-import { validateDniNie } from '../../lib/idValidators';
 import { sanitizeStudentId } from '../../lib/exportSchema';
+import { validateStudentCode, STUDENT_CODE_ERROR_TEXT } from '../../lib/studentCode';
 
 export const StudentNamePrompt: React.FC = () => {
   const { setStudentName } = useAppStore();
@@ -11,24 +11,13 @@ export const StudentNamePrompt: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const trimmed = nameInput.trim();
-    if (!trimmed) {
-      setErrorMsg('Cal un codi o àlies d\'alumne (p. ex. DAS01).');
+    const error = validateStudentCode(nameInput);
+    if (error) {
+      setErrorMsg(STUDENT_CODE_ERROR_TEXT[error]);
       return;
     }
-    if (validateDniNie(trimmed) || /^\d{8}$/.test(trimmed.replace(/[\s.-]/g, ''))) {
-      setErrorMsg('No escriguis un DNI/NIE: fes servir un codi o àlies (p. ex. DAS01).');
-      return;
-    }
-    if (/\s/.test(trimmed)) {
-      setErrorMsg('Fes servir un codi sense espais (p. ex. DAS01).');
-      return;
-    }
-    if (!/^[A-Za-z0-9._-]{3,24}$/.test(trimmed)) {
-      setErrorMsg('Només lletres, números, punt, guió o guió baix (3-24 caràcters).');
-      return;
-    }
-    setStudentName(sanitizeStudentId(trimmed));
+    setErrorMsg('');
+    setStudentName(sanitizeStudentId(nameInput));
   };
 
   return (
@@ -47,16 +36,16 @@ export const StudentNamePrompt: React.FC = () => {
           <p className="text-blanxart-blue-300 font-bold text-sm uppercase tracking-wider">SIS-DAS Simulator · Accés Estudiant</p>
         </div>
 
-        <p className="text-slate-400 text-xs leading-relaxed max-w-sm mx-auto font-medium">
-          Benvingut/da al Sistema d'Informació Sanitari de simulació per al{' '}
-          <strong className="text-slate-300">CFGS de Documentació i Administració Sanitàries</strong>. Per personalitzar
-          el teu aprenentatge, avaluar les missions i generar el Portfolio DAS, indica un codi o àlies d'alumne.
+        <p className="text-slate-300 text-xs leading-relaxed max-w-sm mx-auto font-medium">
+          Benvingut/da al Sistema d&apos;Informació Sanitari de simulació per al{' '}
+          <strong className="text-slate-200">CFGS de Documentació i Administració Sanitàries</strong>. Per personalitzar
+          el teu aprenentatge, avaluar les missions i generar el Portfolio DAS, indica un codi o àlies d&apos;alumne.
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="text-left">
-            <label htmlFor="student-alias" className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-              Codi o àlies d'alumne (no escriguis nom i cognoms ni DNI)
+            <label htmlFor="student-alias" className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+              Codi o àlies d&apos;alumne (no escriguis nom i cognoms ni DNI)
             </label>
             <div className="relative">
             <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
@@ -75,19 +64,20 @@ export const StudentNamePrompt: React.FC = () => {
               }}
               placeholder="DAS01, DAS02…"
               aria-describedby="student-alias-rgpd"
+              aria-invalid={errorMsg ? true : undefined}
               className="w-full text-sm pl-10 pr-4 py-2.5 bg-slate-700/50 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blanxart-blue-500 focus:border-transparent transition-all font-semibold font-mono uppercase"
               autoFocus
             />
             </div>
-            <p id="student-alias-rgpd" className="mt-2 text-[10px] leading-relaxed text-amber-200/90 bg-amber-900/20 border border-amber-700/40 rounded p-2">
+            <p id="student-alias-rgpd" className="mt-2 text-xs leading-relaxed text-amber-200/90 bg-amber-900/20 border border-amber-700/40 rounded p-2">
               Avís RGPD: fes servir només un codi (DAS01, DAS02…). No hi escriguis el teu nom, cognoms, DNI/NIE ni cap
-              altra dada personal: aquest codi acompanya els fitxers d'exportació que comparteixes amb el docent.
+              altra dada personal: aquest codi acompanya els fitxers d&apos;exportació que comparteixes amb el docent.
             </p>
           </div>
 
           {errorMsg && (
-            <div className="bg-red-900/30 border border-red-500/50 text-red-200 text-xs py-2 px-3 rounded-lg flex items-center gap-1.5 justify-center">
-              <ShieldAlert size={14} className="shrink-0" />
+            <div role="alert" className="bg-red-900/30 border border-red-500/50 text-red-200 text-xs py-2 px-3 rounded-lg flex items-center gap-1.5 justify-center">
+              <ShieldAlert size={14} className="shrink-0" aria-hidden="true" />
               <span>{errorMsg}</span>
             </div>
           )}
@@ -101,8 +91,8 @@ export const StudentNamePrompt: React.FC = () => {
           </button>
         </form>
 
-        <div className="bg-slate-800/50 border border-slate-700 text-[10px] text-slate-500 rounded p-2.5 uppercase font-bold text-center">
-          🔐 Les dades de navegació i d'aprenentatge resideixen exclusivament al teu navegador (IndexedDB) de conformitat amb la RGPD.
+        <div className="bg-slate-800/50 border border-slate-700 text-xs text-slate-300 rounded p-2.5 font-semibold text-center">
+          🔐 Les dades de navegació i d&apos;aprenentatge resideixen exclusivament al teu navegador (IndexedDB) de conformitat amb la RGPD.
         </div>
       </div>
     </div>

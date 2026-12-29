@@ -199,7 +199,7 @@ Simula els fluxos de derivació entre hospitals:
 
 - **30 missions**: 10 Bronze → 10 Plata → 10 Or, vinculades a les 4 línies del Projecte Intermodular.
 - **20 assoliments**: Insígnies desbloquejables (ex: "Guardià del RGPD", "Mestre de la Codificació").
-- **Portfolio Digital**: Genera una vista imprimible (PDF des del navegador) amb el teu progrés, missions completades i punts totals, i un export JSON (anonimitzat per defecte) per a FCT/Dual.
+- **Portfolio Digital**: Genera una vista imprimible (PDF des del navegador) amb el teu progrés, missions completades i punts totals, i un export JSON (pseudonimitzat per defecte) per a FCT/Dual.
 - **📤 Exportació JSON Docent**: Des del Portfolio pots generar un fitxer JSON amb totes les teves dades de progrés. Aquest fitxer (3-8 KB) el pots enviar al teu professor perquè l'analitzi al **Teacher Dashboard**.
 
 ---

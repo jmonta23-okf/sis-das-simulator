@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   buildAggregatedCsv,
   createPortfolioExportV1,
+  csvCell,
   dedupeStudents,
   parseStudentExport,
   PortfolioExportV1Schema,
@@ -91,7 +92,7 @@ describe('PortfolioExportV1Schema', () => {
   });
 });
 
-describe('exportació anonimitzada', () => {
+describe('exportació pseudonimitzada (codi/àlies)', () => {
   it('per defecte omet el nom real i només deixa el codi/àlies', () => {
     const json = createPortfolioExportV1({
       ...baseParams,
@@ -105,7 +106,7 @@ describe('exportació anonimitzada', () => {
     expect(JSON.stringify(json)).not.toContain('Puig');
   });
 
-  it('si no s\'anonimitza, inclou el camp alumne', () => {
+  it('si es desactiva la pseudonimització, inclou el camp alumne', () => {
     const json = createPortfolioExportV1({
       ...baseParams,
       studentName: 'Maria Puig Ferrer',
@@ -234,5 +235,85 @@ describe('buildAggregatedCsv', () => {
 
   it('escapa les cel·les que contenen el separador o cometes', () => {
     expect(csv).toContain('"Cal repassar; el GRD ""em costa""."');
+  });
+});
+
+describe('csvCell (CSV segur)', () => {
+  it('neutralitza fórmules = + - @ i tabuladors/CR, també amb espais o salts inicials', () => {
+    expect(csvCell('=1+1')).toBe("'=1+1");
+    expect(csvCell('+1')).toBe("'+1");
+    expect(csvCell('-1')).toBe("'-1");
+    expect(csvCell('@SUM(A1:A2)')).toBe("'@SUM(A1:A2)");
+    expect(csvCell(' =1+1')).toBe("' =1+1");
+    expect(csvCell('\t=1+1')).toBe("'\t=1+1");
+    expect(csvCell('\r=1+1')).toBe("\"'\r=1+1\"");
+    expect(csvCell('\n=1+1')).toBe("\"'\n=1+1\"");
+  });
+
+  it('escapa el separador i les cometes', () => {
+    expect(csvCell('a;b')).toBe('"a;b"');
+    expect(csvCell('diu "hola"')).toBe('"diu ""hola"""');
+  });
+
+  it('deixa intactes els textos normals', () => {
+    expect(csvCell('DAS01')).toBe('DAS01');
+    expect(csvCell('')).toBe('');
+  });
+});
+
+describe('buildAggregatedCsv · cèl·lules segures i dades absents', () => {
+  const perillos: StudentExport = {
+    alumne: '=1+1',
+    data: '2026-11-20T10:00:00.000Z',
+    puntuacioGlobal: 100,
+    missions: { completades: 1, disponibles: 30, detall: {} },
+    competencies: { rgpd: 50 },
+    errorsCatSalut: { critics: 0, majors: 0, menors: 0, advertencies: 0, detall: [] },
+    errorsPermis: 0,
+    logsTotals: 1,
+    studentId: '@SUM',
+    reflection: '\n=1+1',
+  };
+
+  it('neutralitza fórmules a totes les cel·les de text (codi, alumne, reflexió)', () => {
+    const csv = buildAggregatedCsv([perillos], new Date('2026-12-27T12:00:00.000Z'));
+    expect(csv).toContain("'@SUM");
+    expect(csv).toContain("'=1+1");
+    expect(csv).not.toContain(';=1+1');
+    expect(csv).toContain("' =1+1");
+  });
+
+  it('mostra — (mai 0) quan una competència no té cap dada', () => {
+    const csv = buildAggregatedCsv([perillos], new Date('2026-12-27T12:00:00.000Z'));
+    expect(csv).toContain('Competencia;Mitjana;Alumnes_sota_40');
+    expect(csv).toContain('facturacio;—;0');
+    expect(csv).toContain('rgpd;50;0');
+  });
+});
+
+describe('parseStudentExport · avisos de codi', () => {
+  it('accepta el codi ANONIM sense avisos', () => {
+    const res = parseStudentExport(createPortfolioExportV1({ ...baseParams, studentId: 'ANONIM' }));
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.warnings).toEqual([]);
+    }
+  });
+
+  it('avisa si el codi/àlies no compleix el format recomanat, però no rebutja el JSON', () => {
+    const res = parseStudentExport({ ...v1(), studentId: 'Maria.Garcia' });
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.warnings).toHaveLength(1);
+      expect(res.warnings[0]).toContain('format recomanat');
+    }
+  });
+
+  it('avisa també en format llegat amb un nom amb espais', () => {
+    const res = parseStudentExport({ ...legacy(), alumne: 'Maria Garcia' });
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.warnings).toHaveLength(1);
+    }
   });
 });

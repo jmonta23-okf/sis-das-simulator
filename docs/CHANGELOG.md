@@ -8,6 +8,40 @@ Totes les dates són orientatives — el projecte s'ha desenvolupat en sessions 
 
 ---
 
+## v1.2.2 — Fixos universals de seguretat, SW Cloudflare, Pànic alumne/global, CSV i RIA 2026/1744 (desembre 2026)
+
+### 🌐 Service Worker Cloudflare-safe
+- Codi del SW extret a `src/lib/swSource.ts` (`buildServiceWorkerSource()`), usat per `sisDasServiceWorker()`.
+- Precache amb `'/'` (mai `'/index.html'`) i fallback de navegació amb `caches.match('/')` reconstruint respostes redirigides (`hit.redirected`).
+- Exclusions de precache: `sw.js`, `_headers`, `_redirects`, `wrangler.json`, `.assetsignore`, `.map` i fitxers ocults.
+- Nou `public/_headers` (no-cache per a `/sw.js` i `/index.html`) i icones PNG 192/512 (`any` i `maskable`) generades amb Pillow.
+
+### 📱 PWA
+- `PwaNotice` no recarrega la pàgina a la primera visita (`hadController` + `reloadRequested`).
+
+### 🔒 Pànic RGPD alumne/global
+- `clearCachesSafe()` esborra només les cachés `sis-das-user-data*` (mai l'app-shell `sis-das-*`).
+- `defaultPanicEnv` propaga els errors reals de `deleteIndexedDbSafe` / `clearCachesSafe`.
+- Nou `executeStudentPanic()` / `defaultStudentPanicEnv()` (equips compartits): esborra només reflexió, àlies i `auditLogs` del codi actiu. L'esborrat global queda al Teacher Dashboard (PIN) amb `variant="global"`.
+- `PanicRgpdButton` amb `useDialogA11y` (focus trap, `Shift+Tab`, Escape, retorn del focus).
+
+### 🧾 CSV segur, codis d'alumne i persistència docent
+- `csvCell()` exportat i amb neutralització de fórmules (`=`, `+`, `-`, `@`, `\t`, `\r`, inclosos espais i salts inicials) a totes les cel·les de text del CSV agregat; les mitjanes sense dades mostren `—`.
+- Nou `src/lib/studentCode.ts` (`DNI_OR_NIE`, `DIGITS_ONLY`, `NAME_LIKE`) integrat a `StudentNamePrompt` (`role="alert"`) i avisos a `parseStudentExport()`.
+- `studentReflectionKey()` normalitza `sis_das_reflection_<CODI>` (majúscules, sense accents).
+- Sessions importades del docent a `sessionStorage` (`src/lib/teacherSessions.ts`): sobreviuen a F5; «Netejar dades importades» les esborra.
+- Avís ambre a `TeacherLogin` i `TeacherDashboard` si `VITE_TEACHER_PIN` no està definit.
+- Terminologia: «pseudonimitzat/da (codi/àlies)» als fluxos d'exportació de l'alumnat.
+- Nou `src/lib/urlSafety.ts` (`isSafeHttpUrl`) bloquejant `javascript:` i `data:`.
+
+### ⚖️ NOTICE.md i documentació
+- RIA + **Reglament (UE) 2026/1744**: calendari complet (art. 4/5, art. 50, art. 5(1)(ba)–(bb), art. 111(4), Annex III i Annex I).
+- Separació **art. 13 TRLPI** (exclusió de normes) i **art. 32 TRLPI** (cita i il·lustració docent).
+- Citades les *Orientacions per a l'ús de la intel·ligència artificial als centres educatius* (Departament d'Educació i FP, setembre 2026, CC BY 4.0).
+- Versió unificada a **1.2.2**.
+
+---
+
 ## v1.2.1 — Alineació CIE-10-ES 2026 i comunitat (desembre 2026)
 
 ### 🧾 Codis CIE-10-ES alineats amb la taula oficial 2026 (`cie10es.db`)

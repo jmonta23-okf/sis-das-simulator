@@ -12,6 +12,7 @@
 
 import { z } from 'zod';
 import type { StudentExport } from '../shared/services/exportService';
+import { isValidStudentCode } from './studentCode';
 
 export const REFLECTION_MAX = 1000;
 export const TOTAL_MISSIONS = 30;
@@ -168,8 +169,16 @@ export function v1ToStudentExport(v1: PortfolioExportV1): StudentExport {
 }
 
 export type ParseResult =
-  | { ok: true; student: StudentExport; format: 'v1' | 'llegat' }
+  | { ok: true; student: StudentExport; format: 'v1' | 'llegat'; warnings: string[] }
   | { ok: false; errors: string[] };
+
+/** Avís si el codi/àlies no compleix el format recomanat (2–12 alfanumèrics amb dígit). */
+function codeWarning(code: string | undefined | null): string | null {
+  const c = String(code ?? '').trim();
+  if (c.length === 0 || c.toUpperCase() === 'ANONIM') return null;
+  if (isValidStudentCode(c)) return null;
+  return `El codi/àlies «${c}» no compleix el format recomanat (2–12 caràcters alfanumèrics, amb almenys un dígit, sense punts ni espais).`;
+}
 
 const issueToText = (issue: { path: ReadonlyArray<PropertyKey>; message: string }): string => {
   const camp = issue.path.length > 0 ? issue.path.map(String).join('.') : '(arrel)';
@@ -189,7 +198,8 @@ export function parseStudentExport(input: unknown): ParseResult {
     if (!res.success) {
       return { ok: false, errors: res.error.issues.map(issueToText) };
     }
-    return { ok: true, student: v1ToStudentExport(res.data), format: 'v1' };
+    const avis = codeWarning(res.data.studentId);
+    return { ok: true, student: v1ToStudentExport(res.data), format: 'v1', warnings: avis ? [avis] : [] };
   }
 
   const res = LegacyStudentExportSchema.safeParse(obj);
@@ -204,9 +214,11 @@ export function parseStudentExport(input: unknown): ParseResult {
   }
 
   const l = res.data;
+  const avis = codeWarning(l.alumne);
   return {
     ok: true,
     format: 'llegat',
+    warnings: avis ? [avis] : [],
     student: {
       alumne: l.alumne,
       data: l.data,
@@ -248,8 +260,14 @@ export function dedupeStudents(list: StudentExport[]): StudentExport[] {
   return [...mapa.values()];
 }
 
-function csvCell(value: string): string {
-  const v = String(value ?? '');
+/**
+ * Cel·la CSV segura: neutralitza fórmules (CSV injection) fins i tot amb
+ * espais o salts inicials (`" =1+1"`, `"\n=1+1"`) i escapa `;`, cometes i salts.
+ */
+export function csvCell(value: string): string {
+  let v = String(value ?? '');
+  // Neutralitza fórmules fins i tot amb espais o salts inicials (" =1+1", "\n=1+1").
+  if (/^\s*[=+\-@]/.test(v) || /^[\t\r]/.test(v)) v = `'${v}`;
   return /[;"\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
 }
 
@@ -259,7 +277,15 @@ function csvCell(value: string): string {
  * missions i reflexió, si n'hi ha).
  */
 export function buildAggregatedCsv(students: StudentExport[], exportedAt: Date = new Date()): string {
-  const competencies = [...new Set(students.flatMap((s) => Object.keys(s.competencies ?? {})))].sort();
+  // Catàleg fix de competències + les que apareguin als payloads: si ningú no
+  // té dada d'una competència, la mitjana surt '—' (mai un 0 inventat).
+  const CATALEG = [
+    'codificacioCIM10', 'sequenciacio', 'admissions', 'hce', 'cmbd',
+    'rgpd', 'facturacio', 'qualitatCMBD', 'sostenibilitat',
+  ];
+  const competencies = [
+    ...new Set([...CATALEG, ...students.flatMap((s) => Object.keys(s.competencies ?? {}))]),
+  ].sort();
   const linies: string[] = [];
 
   linies.push('SIS-DAS Simulator - Resum agregat de classe');
@@ -269,10 +295,14 @@ export function buildAggregatedCsv(students: StudentExport[], exportedAt: Date =
 
   linies.push(['Competencia', 'Mitjana', 'Alumnes_sota_40'].join(';'));
   for (const comp of competencies) {
-    const vals = students.map((s) => s.competencies?.[comp] ?? 0);
-    const mitjana = vals.length > 0 ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : 0;
+    const vals = students
+      .map((s) => s.competencies?.[comp])
+      .filter((v): v is number => typeof v === 'number' && Number.isFinite(v));
+    // Sense cap dada no s'inventa un 0: es mostra '—'.
+    const mitjana =
+      vals.length > 0 ? String(Math.round(vals.reduce((a, b) => a + b, 0) / vals.length)) : '—';
     const alertes = vals.filter((v) => v < 40).length;
-    linies.push([csvCell(comp), String(mitjana), String(alertes)].join(';'));
+    linies.push([csvCell(comp), mitjana, String(alertes)].join(';'));
   }
 
   linies.push('');

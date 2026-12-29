@@ -1,22 +1,34 @@
 /**
- * panicRgpd.ts — «Pànic RGPD»: esborrat complet de les dades locals de l'app.
+ * panicRgpd.ts — «Pànic RGPD»: esborrat de les dades locals de l'app.
  *
- * Esborra, en aquest ordre:
- *   1. La base de dades IndexedDB de l'aplicació (`BlanxartDB` via Dexie) i
- *      qualsevol altra base oberta pel navegador (si `indexedDB.databases`
- *      està disponible).
- *   2. `localStorage` (nom, configuració, progrés…).
- *   3. `sessionStorage` (inclosa la sessió docent).
- *   4. Les cachés del Service Worker (`caches`), si existeixen.
+ * Hi ha dues variants:
  *
- * Les operacions són idempotents i tolerants a errors: si una part falla,
- * les altres s'executen igualment. El resultat informa de què s'ha buidat.
+ * · **Global** (`executePanicRgpd`, només des del Teacher Dashboard, protegit
+ *   pel PIN docent): esborra, en aquest ordre, la base de dades IndexedDB
+ *   (`BlanxartDB` via Dexie i la resta de bases del navegador), `localStorage`,
+ *   `sessionStorage` (sessió docent inclosa) i només les cachés de DADES
+ *   D'USUARI (`sis-das-user-data*`). **Mai** les cachés de l'app-shell del
+ *   Service Worker (`sis-das-*`), perquè l'aplicació continuï funcionant
+ *   100 % offline després del Pànic.
  *
- * L'entorn es pot injectar (`PanicEnv`) per poder-ho testar amb mocks sense
- * dependre del navegador.
+ * · **Alumne** (`executeStudentPanic`, barra lateral de l'alumne): esborra
+ *   NOMÉS les dades del codi/àlies actiu (la seva reflexió, l'àlies desat i
+ *   els seus `auditLogs`). No toca la resta d'alumnes, la sessió docent, el
+ *   `sessionStorage` ni cap caché. Pensat per a equips compartits.
+ *
+ * Les operacions són idempotents i tolerants a errors: si una part falla, les
+ * altres s'executen igualment. El resultat informa de què s'ha buidat.
+ * L'entorn es pot injectar (`PanicEnv`, `StudentPanicEnv`) per testar-ho amb mocks.
  */
 
 import { db } from '../shared/db/schema';
+import { sanitizeStudentId } from './exportSchema';
+import { STUDENT_NAME_KEY, studentReflectionKey } from './studentKeys';
+
+/** Prefix de les cachés de l'app-shell del Service Worker (no s'esborren mai). */
+export const APP_SHELL_CACHE_PREFIX = 'sis-das-';
+/** Prefix reservat a possibles cachés de dades d'usuari (aquestes sí s'esborren). */
+export const USER_DATA_CACHE_PREFIX = 'sis-das-user-data';
 
 export interface PanicEnv {
   deleteDatabase: () => Promise<void>;
@@ -30,7 +42,7 @@ export interface PanicReport {
   indexedDb: boolean;
   localStorage: boolean;
   sessionStorage: boolean;
-  /** Nombre de cachés del Service Worker esborrades. */
+  /** Nombre de cachés de dades d'usuari esborrades. */
   cachesDeleted: number;
   /** Errors no bloquejants, per poder-ho mostrar o registrar. */
   errors: string[];
@@ -74,37 +86,65 @@ export async function deleteIndexedDbSafe(errors: string[] = []): Promise<boolea
   return ok;
 }
 
-/** Esborra totes les cachés del Service Worker. Retorna quantes n'ha esborrat. */
-export async function clearCachesSafe(errors: string[] = []): Promise<number> {
-  const cacheStorage = (globalThis as { caches?: CacheStorage }).caches;
+/**
+ * Esborra NOMÉS les cachés de dades d'usuari (`sis-das-user-data*`).
+ * Mai no esborra les cachés de l'app-shell del Service Worker (`sis-das-<hash>`),
+ * de manera que l'aplicació continua funcionant offline després del pànic.
+ * Retorna quantes cachés ha esborrat.
+ */
+export async function clearCachesSafe(
+  errors: string[] = [],
+  cacheStorage: Pick<CacheStorage, 'keys' | 'delete'> | undefined = (
+    globalThis as { caches?: CacheStorage }
+  ).caches
+): Promise<number> {
   if (!cacheStorage) return 0;
   try {
     const keys = await cacheStorage.keys();
-    for (const key of keys) {
+    const userDataKeys = keys.filter((key) => key.startsWith(USER_DATA_CACHE_PREFIX));
+    for (const key of userDataKeys) {
       await cacheStorage.delete(key);
     }
-    return keys.length;
+    return userDataKeys.length;
   } catch (e) {
     errors.push(`Caches: ${(e as Error).message}`);
     return 0;
   }
 }
 
-/** Entorn real del navegador (el que s'usa al botó de pànic). */
+/**
+ * Entorn real del navegador (el que fa servir el botó de pànic global).
+ * Propaga l'array `errors` de `deleteIndexedDbSafe` / `clearCachesSafe` i
+ * llança si alguna part falla, perquè `executePanicRgpd()` no retorni mai
+ * falsament `indexedDb: true, errors: []`.
+ */
 export const defaultPanicEnv: PanicEnv = {
-  deleteDatabase: () => deleteIndexedDbSafe().then(() => undefined),
+  deleteDatabase: async () => {
+    const errors: string[] = [];
+    const ok = await deleteIndexedDbSafe(errors);
+    if (!ok || errors.length > 0) {
+      throw new Error(errors.join(' · ') || 'No s\'ha pogut esborrar IndexedDB.');
+    }
+  },
   clearLocalStorage: () => {
     globalThis.localStorage?.clear();
   },
   clearSessionStorage: () => {
     globalThis.sessionStorage?.clear();
   },
-  clearCaches: () => clearCachesSafe(),
+  clearCaches: async () => {
+    const errors: string[] = [];
+    const deleted = await clearCachesSafe(errors);
+    if (errors.length > 0) {
+      throw new Error(errors.join(' · '));
+    }
+    return deleted;
+  },
 };
 
 /**
- * Executa l'esborrat complet. Sense arguments usa el navegador; amb `env`
- * es pot injectar un entorn fals (tests, o un mode de simulació).
+ * Executa l'esborrat complet (només docent). Sense arguments usa el navegador;
+ * amb `env` es pot injectar un entorn fals (tests).
  */
 export async function executePanicRgpd(env: PanicEnv = defaultPanicEnv): Promise<PanicReport> {
   const errors: string[] = [];
@@ -143,5 +183,68 @@ export async function executePanicRgpd(env: PanicEnv = defaultPanicEnv): Promise
     errors.push(`caches: ${(e as Error).message}`);
   }
 
+  return report;
+}
+
+// ─── Pànic de l'alumne actiu (equips compartits) ──────────────────────────────
+
+export interface StudentPanicEnv {
+  deleteStudentData: () => Promise<void>;
+  clearStudentLocal: () => void;
+}
+
+export interface StudentPanicReport {
+  indexedDb: boolean;
+  localStorage: boolean;
+  errors: string[];
+}
+
+/**
+ * Entorn real del Pànic de l'alumne: esborra NOMÉS les dades del codi/àlies
+ * actiu (els seus `auditLogs`, la seva reflexió i l'àlies desat). No toca les
+ * dades d'altres alumnes, la sessió docent ni cap caché del Service Worker.
+ */
+export function defaultStudentPanicEnv(studentId: string): StudentPanicEnv {
+  const id = sanitizeStudentId(studentId);
+  return {
+    deleteStudentData: async () => {
+      if (!id) return;
+      const rows = await db.auditLogs.toArray();
+      const ids = rows
+        .filter((row) => sanitizeStudentId(String(row.userId ?? '')) === id)
+        .map((row) => row.id)
+        .filter((rowId): rowId is number => typeof rowId === 'number');
+      if (ids.length > 0) await db.auditLogs.bulkDelete(ids);
+    },
+    clearStudentLocal: () => {
+      const ls = globalThis.localStorage;
+      if (!ls) return;
+      if (id) {
+        ls.removeItem(studentReflectionKey(id));
+      }
+      ls.removeItem(STUDENT_NAME_KEY);
+    },
+  };
+}
+
+/** Executa el Pànic de l'alumne actiu (idempotent i tolerant a errors). */
+export async function executeStudentPanic(
+  studentId: string,
+  env: StudentPanicEnv = defaultStudentPanicEnv(studentId)
+): Promise<StudentPanicReport> {
+  const errors: string[] = [];
+  const report: StudentPanicReport = { indexedDb: false, localStorage: false, errors };
+  try {
+    await env.deleteStudentData();
+    report.indexedDb = true;
+  } catch (e) {
+    errors.push(`IndexedDB (alumne): ${(e as Error).message}`);
+  }
+  try {
+    env.clearStudentLocal();
+    report.localStorage = true;
+  } catch (e) {
+    errors.push(`localStorage (alumne): ${(e as Error).message}`);
+  }
   return report;
 }

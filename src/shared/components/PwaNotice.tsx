@@ -3,8 +3,11 @@
 //   instal·lat una versió nova i n'espera l'activació (SKIP_WAITING).
 // - «Sense connexió · còpia local»: apareix quan el navegador perd la xarxa
 //   (l'app continua funcionant gràcies al precache del Service Worker).
+// - A la primera visita (`controllerchange` sense controlador previ) NO es
+//   recarrega la pàgina: només es recarrega quan ja hi havia un controlador
+//   substituït o quan l'usuari clica «Actualitza».
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { RefreshCw, WifiOff } from 'lucide-react';
 
 export const PwaNotice: React.FC = () => {
@@ -12,6 +15,8 @@ export const PwaNotice: React.FC = () => {
     () => typeof navigator !== 'undefined' && navigator.onLine === false
   );
   const [waiting, setWaiting] = useState<ServiceWorker | null>(null);
+  /** Cert només si l'usuari ha demanat explícitament actualitzar. */
+  const reloadRequested = useRef(false);
 
   // Estat de la connexió (events del navegador)
   useEffect(() => {
@@ -30,6 +35,9 @@ export const PwaNotice: React.FC = () => {
     if (!('serviceWorker' in navigator)) return;
     const sw = navigator.serviceWorker;
     let cancelled = false;
+    // Primera visita: encara no hi havia cap controlador. En aquest cas NO
+    // s'ha de recarregar la pàgina quan el Service Worker acabi d'activar-se.
+    const hadController = Boolean(sw.controller);
 
     const marcarWaiting = (worker: ServiceWorker | null) => {
       if (worker) setWaiting(worker);
@@ -51,7 +59,12 @@ export const PwaNotice: React.FC = () => {
         /* sense Service Worker (dev o navegador antic) */
       });
 
-    const onControllerChange = () => window.location.reload();
+    const onControllerChange = () => {
+      // Només recarrega si ja hi havia un controlador previ substituït o si
+      // l'usuari ha clicat «Actualitza».
+      if (!hadController && !reloadRequested.current) return;
+      window.location.reload();
+    };
     sw.addEventListener('controllerchange', onControllerChange);
 
     return () => {
@@ -61,6 +74,7 @@ export const PwaNotice: React.FC = () => {
   }, []);
 
   const actualitzar = () => {
+    reloadRequested.current = true;
     if (waiting) waiting.postMessage({ type: 'SKIP_WAITING' });
     else window.location.reload();
   };
@@ -71,11 +85,11 @@ export const PwaNotice: React.FC = () => {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-3 right-3 z-40 flex flex-col items-end gap-2 text-[11px] font-bold"
+      className="fixed bottom-3 right-3 z-40 flex flex-col items-end gap-2 text-xs font-bold"
     >
       {offline && (
         <div className="flex items-center gap-1.5 bg-slate-800 text-slate-100 border border-slate-600 rounded-full px-3 py-1.5 shadow-lg">
-          <WifiOff size={12} className="text-amber-300" />
+          <WifiOff size={12} className="text-amber-300" aria-hidden="true" />
           Sense connexió · còpia local
         </div>
       )}
@@ -87,7 +101,7 @@ export const PwaNotice: React.FC = () => {
             onClick={actualitzar}
             className="bg-white text-blanxart-blue-700 hover:bg-blanxart-blue-50 rounded-full px-2.5 py-0.5 flex items-center gap-1"
           >
-            <RefreshCw size={11} />
+            <RefreshCw size={11} aria-hidden="true" />
             Actualitza
           </button>
         </div>

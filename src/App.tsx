@@ -281,7 +281,7 @@ export const App: React.FC = () => {
               </div>
               <div>
                 <h2 className="font-extrabold text-white text-sm leading-tight">H. Blanxart</h2>
-                <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">Simulator DAS <span className="text-blanxart-blue-400 text-[9px] ml-1">V1.2.1</span></span>
+                <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">Simulator DAS <span className="text-blanxart-blue-400 text-[9px] ml-1">V1.2.2</span></span>
               </div>
             </div>
 
@@ -398,9 +398,9 @@ export const App: React.FC = () => {
               </button>
             )}
 
-            {/* Pànic RGPD: esborrat complet en 2 passos (diàleg accessible) */}
+            {/* Pànic RGPD de l'alumne: esborra només les seves dades (l'esborrat global és al Teacher Dashboard) */}
             <PanicRgpdButton
-              label="Reset base de dades"
+              variant="student"
               className="w-full bg-blanxart-red-600/10 hover:bg-blanxart-red-600 border border-blanxart-red-900/30 hover:border-transparent text-blanxart-red-500 hover:text-white font-bold text-[10px] py-1.5 rounded transition-all"
             />
 

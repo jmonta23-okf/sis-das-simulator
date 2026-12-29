@@ -188,7 +188,7 @@ El Teacher Dashboard carrega els **portfolios JSON** que li fan arribar els alum
 | **🌐 Xarxa local** | `python3 scripts/optional/server_upload.py` (escolta només a `127.0.0.1` per defecte) exposa els JSON rebuts a `/fitxer/<nom>` perquè el dashboard els incorpori. |
 | **✍️ Manual** | Enganxar el contingut d'un JSON individual. |
 
-Els alumnes exporten el portfolio **anonimitzat per defecte** (només codi o àlies) i hi poden afegir una **reflexió** opcional de fins a 1.000 caràcters. Les càrregues repetides d'un mateix codi es **dedupliquen** conservant sempre l'exportació més recent. El dashboard permet exportar un **resum agregat en CSV** (BOM UTF-8, separador `;`) i un informe JSON.
+Els alumnes exporten el portfolio **pseudonimitzat per defecte** (només codi o àlies) i hi poden afegir una **reflexió** opcional de fins a 1.000 caràcters. Les càrregues repetides d'un mateix codi es **dedupliquen** conservant sempre l'exportació més recent. El dashboard permet exportar un **resum agregat en CSV** (BOM UTF-8, separador `;`) i un informe JSON.
 
 ### 6.4 Mapa de calor per competències
 
@@ -219,7 +219,7 @@ Si l'alumne ha escrit una reflexió de procés, el dashboard la mostra en un des
 El simulador incorpora un **Mode Avaluació**:
 - **Sense ajudes**: Oculta botons de pistes i explicacions.
 - **Temps controlat**: Cronòmetre que mesura la celeritat en admissions i codificació.
-- **Portfolio DAS**: Genera una vista imprimible (PDF des del navegador) amb el progrés de l'alumne, missions completades, assoliments i punts DAS, a més de l'exportació JSON (anonimitzada per defecte).
+- **Portfolio DAS**: Genera una vista imprimible (PDF des del navegador) amb el progrés de l'alumne, missions completades, assoliments i punts DAS, a més de l'exportació JSON (pseudonimitzada per defecte).
 
 ### Criteris d'avaluació suggerits:
 
