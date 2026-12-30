@@ -77,7 +77,7 @@ Aquesta aplicació s'alinea amb aquestes orientacions: cap decisió avaluativa a
 ## 3. Propietat intel·lectual, normativa i dret de cita (art. 13 i art. 32 TRLPI)
 
 - **Art. 13 TRLPI (exclusió de protecció):** les **disposicions legals o reglamentàries** i els seus actes, acords, deliberacions i resolucions oficials **no són objecte de propietat intel·lectual**. El text de la normativa citada (RGPD, LOPDGDD, LO 3/2022, RD 659/2023, Llei 21/2000, Llei 41/2002, LO 5/2000, RD 768/2014, RD 500/2024, RD 69/2015, Decret 354/2002, Ordre SLT/102/2015, RD 605/2003, manuals CMBD-HA, etc.) es cita per aquesta via, com a dret vigent.
-- **Art. 32 TRLPI (cita i il·lustració docent):** per a la resta d'obres divulgades (manuals CIE-10-ES / CMBD, guies, articles), les cites literals breus es fan a títol de **cita docent** amb finalitat il·lustrativa o docent, indicant la font i l'autoria — que se citen per a il·lustració, no com a apropiació.
+- **Art. 32 TRLPI (cita i il·lustració docent):** per a la resta d'obres divulgades (manuals CIE-10-ES / CMBD, guies, articles), les cites literals breus es fan a títol de **cita docent** amb finalitat il·lustrativa o docent, indicant la font i l'autoria — que se citen per a il·lustració, no com a apropició.
 - La resta de continguts didàctics, escenaris, textos i dades sintètiques són originals de l'autor, sota CC BY-SA 4.0.
 
 ---
